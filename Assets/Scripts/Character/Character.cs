@@ -27,7 +27,6 @@ public class Character : MonoBehaviour {
         yield return new WaitForSeconds(Random.Range(minWantTimer, maxWantTimer));
         Task wantedTask = PickATask();
         Debug.Log("I want a " + wantedTask.gameObject);
-        wantedTask.StartTask(); // TODO: this has to change with the task type too (if u fill the teacup early, dont get punished)
 
 
         yield return new WaitForSeconds(patienceTimer);
@@ -35,13 +34,14 @@ public class Character : MonoBehaviour {
 
         // TODO: make these do different things to the wanted task based on task type
         if (wantedTask.GetStatus()) {
-            Debug.Log("drinking");
-            wantedTask.FinishTaskWithReward(); // lower stress
+            Debug.Log("did task :)");
+            wantedTask.FinishTaskWithReward();
+            wantedTask.StartTask(); // restart task
 
             yield return new WaitForSeconds(wantedTask.GetBusyTime());
         }
         else {
-            Debug.Log("cant drinking :(");
+            Debug.Log("cant do task :(");
             wantedTask.FailTask(); // add to stress
         }
 
@@ -51,7 +51,7 @@ public class Character : MonoBehaviour {
     Task PickATask() {
         // TODO: siwtch back to this once all the types are implemented
         //int randomIndex = Random.Range(0, (int)TaskType.Count);
-        int randomIndex = (int)TaskType.Tea;
+        int randomIndex = (int)TaskType.Headphones;
         return tasksToWant[(TaskType)randomIndex].GetComponent<Task>();
     }
 
