@@ -6,7 +6,6 @@ public class TeaTask : MonoBehaviour {
     Task taskComponent;
 
     void Start() {
-        StartCoroutine(StartTaskRoutine());
         taskComponent = GetComponent<Task>();
     }
 
