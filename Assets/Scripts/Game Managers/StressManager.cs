@@ -22,7 +22,8 @@ public class StressManager : MonoBehaviour {
     void OnDisable() { OnStressChanged = null; }
 
     void Update() {
-        // todo: make a way for this to go up faster with the amount of UNDONE tasks (maybe a task manager?)
+        stressMultiplier = TaskManager.instance.GetUndoneTasks() + 1;
+
         stressMeter += Time.deltaTime * stressMultiplier;
         OnStressChanged?.Invoke(stressMeter / maxStress);
 
