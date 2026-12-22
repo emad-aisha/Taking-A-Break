@@ -16,10 +16,14 @@ public class Task : MonoBehaviour {
     }
 
     public void StartTask() {
+        if (done == false) return; // if already false, then ignore
+
         done = false;
         OnStatusChanged(done);
     }
     public void FinishTask() {
+        if (done == true) return; // if already true, then ignore
+
         StressManager.instance.SubtractStress(stressToSubtract);
         done = true;
         OnStatusChanged(done);
