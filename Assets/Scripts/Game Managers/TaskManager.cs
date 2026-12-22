@@ -25,11 +25,12 @@ public class TaskManager : MonoBehaviour {
     }
 
     void HandleTaskStatusChange(bool done) {
-        if (done) doneTasks++;
-        else doneTasks--;
+        if (done) { doneTasks++; }
+        else { doneTasks--; }
     }
 
     public int GetDoneTasks() => doneTasks;
     public int GetUndoneTasks() => tasks.Count - doneTasks;
+
 
 }

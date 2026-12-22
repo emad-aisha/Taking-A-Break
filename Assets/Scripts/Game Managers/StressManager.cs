@@ -31,5 +31,11 @@ public class StressManager : MonoBehaviour {
     }
 
 
+    public void AddStress(float value) {
+        Mathf.Clamp(stressMeter += value, 0, maxStress);
+        OnStressChanged?.Invoke(stressMeter / maxStress);
+    }
+    public void SubtractStress(float value) { AddStress(-value); }
+
 
 }
