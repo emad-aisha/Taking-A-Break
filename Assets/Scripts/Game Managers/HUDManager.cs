@@ -1,12 +1,15 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 
 public class HUDManager : MonoBehaviour {
     [SerializeField] TMP_Text timeText;
+    [SerializeField] Image stressMeter;
 
     void Start() {
         TimeManager.instance.OnTimeChanged += HandleTimeChanged;
+        StressManager.instance.OnStressChanged += HandleStressChanged;
     }
 
     void HandleTimeChanged(float trackedTime) {
@@ -19,5 +22,8 @@ public class HUDManager : MonoBehaviour {
         timeText.text = minutes.ToString() + ":" + seconds.ToString("0#") + ":" + milliSeconds.ToString("0#");
     }
 
+    void HandleStressChanged(float stressPercentage) {
+        stressMeter.fillAmount = stressPercentage;
+    }
 
 }
