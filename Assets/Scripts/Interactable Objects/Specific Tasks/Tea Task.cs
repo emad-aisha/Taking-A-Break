@@ -11,7 +11,7 @@ public class TeaTask : MonoBehaviour {
 
 
     IEnumerator StartTaskRoutine() {
-        // todo: this is temporary until we have a character
+        // TODO: this is temporary until we have a character
         yield return new WaitForSecondsRealtime(Random.Range(2, 5));
 
         if (!taskComponent.GetStatus()) taskComponent.FailTask();
@@ -21,7 +21,7 @@ public class TeaTask : MonoBehaviour {
     }
 
     void OnMouseDown() {
-        taskComponent.FinishTask();
+        taskComponent.FinishTaskWithoutReward();
     }
 
 }

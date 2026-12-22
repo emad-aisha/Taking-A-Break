@@ -1,17 +1,28 @@
 using UnityEngine;
 
+public enum TaskType {
+    Null = -1, // aka N/A in terms of the character
+    Tea = 0,
+    Desk = 1,
+    Headphones = 2,
+    [InspectorName(null)] Count = 3
+}
+
 public class Task : MonoBehaviour {
     bool done = true;
-    [SerializeField] float stressToSubtract;
-    [SerializeField] bool canFailTask;
-    [SerializeField] float stressToAdd;
+    [Header("Character Specific Values")]
+    [SerializeField] TaskType taskType = TaskType.Null;
+    [SerializeField] float busyTimer = 3; // time the character satisfied
+
+    [Header("Stress Values")]
+    [Tooltip("This makes stress go DOWN"), SerializeField] float stressToSubtract;
+    [Tooltip("This makes stress go UP"), SerializeField] float stressToAdd;
 
     public delegate void StatusHandler(bool done);
     public event StatusHandler OnStatusChanged;
 
 
     public void FailTask() {
-        if (!canFailTask) return;
         StressManager.instance.AddStress(stressToAdd);
     }
 
@@ -21,14 +32,21 @@ public class Task : MonoBehaviour {
         done = false;
         OnStatusChanged(done);
     }
-    public void FinishTask() {
-        if (done == true) return; // if already true, then ignore
-
+    public void FinishTaskWithReward() {
         StressManager.instance.SubtractStress(stressToSubtract);
         done = true;
         OnStatusChanged(done);
     }
+    public void FinishTaskWithoutReward() {
+        if (done == true) return; // if already true, then ignore
+
+        done = true;
+        OnStatusChanged(done);
+    }
+
 
     public bool GetStatus() => done;
+    public TaskType GetTaskType() => taskType;
+    public float GetBusyTime() => busyTimer;
 
 }
