@@ -1,0 +1,63 @@
+using System.Collections;
+using UnityEngine;
+
+public class Trash : MonoBehaviour {
+
+    [SerializeField] LayerMask wantedLayer;
+    [SerializeField] GameObject visualObject;
+
+    [SerializeField] float trashSpawnTimer = 5;
+    [SerializeField] float trashSpawnVarience = 2;
+    bool isActive = false;
+    Vector3 originalPosition;
+
+    public delegate void ActivityChangedHandler(bool newValue);
+    public event ActivityChangedHandler OnActivityChanged;
+
+    void Start() {
+        StartCoroutine(SetActiveTimer());
+        SetActive(isActive);
+        originalPosition = transform.position;
+    }
+
+    void OnDisable() { OnActivityChanged = null; }
+
+    public bool GetActive() => isActive;
+
+
+
+    void OnMouseDrag() {
+        if (!isActive) return;
+        Vector2 screenPosition = Camera.main.ScreenToWorldPoint(InputActionManager.instance.GetAction("Mouse Position").ReadValue<Vector2>());
+        transform.position = screenPosition;
+    }
+
+    void OnMouseUp() {
+        Collider2D overlappingCircle = Physics2D.OverlapCircle(transform.position, 1, wantedLayer);
+        overlappingCircle.gameObject.TryGetComponent(out TrashCan trashCan);
+        Debug.Log(overlappingCircle.gameObject);
+
+        if (trashCan != null) {
+            SetActive(false);
+        }
+        transform.position = originalPosition;
+    }
+
+
+    void SetActive(bool value) {
+        visualObject.SetActive(value);
+        isActive = value;
+        OnActivityChanged?.Invoke(value);
+
+        if (!value) {
+            // if inactive, start the timer again
+            StartCoroutine(SetActiveTimer());
+        }
+    }
+
+    IEnumerator SetActiveTimer() {
+        yield return new WaitForSeconds(trashSpawnTimer + Random.Range(-trashSpawnVarience, trashSpawnVarience));
+        SetActive(true);
+    }
+
+}

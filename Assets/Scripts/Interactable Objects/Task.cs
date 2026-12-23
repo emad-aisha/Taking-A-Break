@@ -10,12 +10,13 @@ public enum TaskType {
 
 public class Task : MonoBehaviour {
     bool done = true;
-    [Header("Character Specific Values")]
-    [SerializeField] TaskType taskType = TaskType.Null;
-    [SerializeField] float busyTimer = 3; // time the character satisfied
 
     [Header("Stress Values")]
     [Tooltip("This makes stress go DOWN"), SerializeField] float stressToSubtract;
+
+    [Header("Character Specific Values")]
+    [SerializeField] TaskType taskType = TaskType.Null;
+    [SerializeField] float busyTimer = 3; // time the character satisfied
     [Tooltip("This makes stress go UP"), SerializeField] float stressToAdd;
 
     public delegate void StatusHandler(bool done);
