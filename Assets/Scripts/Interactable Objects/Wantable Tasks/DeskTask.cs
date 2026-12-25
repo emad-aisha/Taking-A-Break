@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Task))]
@@ -6,43 +5,102 @@ using UnityEngine;
 public class DeskTask : MonoBehaviour {
     Task taskComponent;
 
-    [SerializeField] float wipeTimePerDirt = 1;
-    float internalTimer;
+    [SerializeField] GameObject visual;
+    SpriteRenderer visualRenderer;
+
+    [SerializeField] float wipeTime = 1;
+    float internalWipeTimer;
+
     [Tooltip("The time it take for dirt to accumulate")]
     [SerializeField] float dirtTime;
-    [SerializeField, Range(0, 10)] float dirtTimeVarience = 2;
-    int dirt = 0;
+    [SerializeField] float cleanMultiplier = 3;
+    float internalDirtTimer;
+
+    bool isDirty = false;
 
     void Start() {
         taskComponent = GetComponent<Task>();
-        StartCoroutine(AccumulateDirt());
+        visualRenderer = visual.GetComponent<SpriteRenderer>();
     }
 
+
+    void Update() {
+        if (isDirty) return;
+
+        internalDirtTimer += Time.deltaTime;
+        if (!visual.activeSelf) visual.SetActive(true);
+
+        visualRenderer.color = GettingDirtyColor();
+
+        // update dirt if timer reached
+        if (internalDirtTimer < dirtTime) return;
+        SetIsDirty(true);
+    }
+
+
+    // cleaning
     void OnMouseDrag() {
-        if (dirt == 0) return;
-
-        internalTimer += Time.deltaTime;
-
-        if (internalTimer >= wipeTimePerDirt) {
-            dirt--;
-            internalTimer = 0;
+        if (!isDirty) {
+            internalDirtTimer -= Time.deltaTime * cleanMultiplier;
+            return;
         }
 
-        UpdateDirt();
+        internalWipeTimer += Time.deltaTime;
+        visualRenderer.color = GettingCleanColor();
+
+        if (internalWipeTimer >= wipeTime) {
+            SetIsDirty(false);
+            internalWipeTimer = 0;
+            internalDirtTimer = 0;
+        }
+
+        UpdateStatus();
     }
 
-    void UpdateDirt() {
-        if (dirt == 0) {
-            Debug.Log("cleaned desk");
-            taskComponent.FinishTaskWithoutReward();
-        }
+    void UpdateStatus() {
+        if (!isDirty) taskComponent.FinishTaskWithoutReward();
         else taskComponent.StartTask();
     }
 
-    IEnumerator AccumulateDirt() {
-        yield return new WaitForSeconds(dirtTime + Random.Range(-dirtTimeVarience, dirtTimeVarience));
-        Debug.Log("added dirt to desk");
-        dirt++;
-        StartCoroutine(AccumulateDirt());
+
+    // getting properly alpha values
+    Color GettingDirtyColor() {
+        float dirtPercentage = internalDirtTimer / dirtTime;
+
+        // 0 -> 0.5 (based off timer)
+        // 1 if full
+        if (dirtPercentage <= 0.99) {
+            Color finalColor = visualRenderer.color;
+            finalColor.a = dirtPercentage * 0.3f; // turned down from 0.5 -> 0.3 cuz it looked TOO dirty
+            return finalColor;
+        }
+        else {
+            Color finalColor = visualRenderer.color;
+            finalColor.a = 1;
+            return finalColor;
+        }
+    }
+
+    Color GettingCleanColor() {
+        float cleanPercentage = internalWipeTimer / wipeTime;
+
+        // 1 -> 0.5 (based off timer)
+        // 0 if full
+        if (cleanPercentage <= 0.99) {
+            Color finalColor = visualRenderer.color;
+            finalColor.a = ((1 - cleanPercentage) * 0.5f) + 0.5f;
+            return finalColor;
+        }
+        else {
+            Color finalColor = visualRenderer.color;
+            finalColor.a = 0;
+            return finalColor;
+        }
+    }
+
+
+    void SetIsDirty(bool value) {
+        isDirty = value;
+        visual.SetActive(value);
     }
 }

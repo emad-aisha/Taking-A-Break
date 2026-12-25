@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 8000654548652449743}
   - component: {fileID: 4862608106048933816}
   m_Layer: 0
-  m_Name: Headphones
+  m_Name: Headphones Task
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
