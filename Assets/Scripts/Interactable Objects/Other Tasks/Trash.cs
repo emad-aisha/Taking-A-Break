@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D))]
 public class Trash : MonoBehaviour {
 
     [SerializeField] LayerMask wantedLayer;
@@ -33,12 +34,10 @@ public class Trash : MonoBehaviour {
     }
 
     void OnMouseUp() {
-        Collider2D overlappingCircle = Physics2D.OverlapCircle(transform.position, 1, wantedLayer);
-        overlappingCircle.gameObject.TryGetComponent(out TrashCan trashCan);
-        Debug.Log(overlappingCircle.gameObject);
-
-        if (trashCan != null) {
-            SetActive(false);
+        Collider2D overlappingCircle = Physics2D.OverlapCircle(transform.position, 0.2f, wantedLayer);
+        if (overlappingCircle != null) {
+            overlappingCircle.gameObject.TryGetComponent(out TrashCan trashCan);
+            if (trashCan != null) { SetActive(false); }
         }
         transform.position = originalPosition;
     }

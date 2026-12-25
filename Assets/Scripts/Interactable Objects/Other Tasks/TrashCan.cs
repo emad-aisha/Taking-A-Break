@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Task))]
+[RequireComponent(typeof(BoxCollider2D))]
 public class TrashCan : MonoBehaviour {
     Task taskComponent;
 
