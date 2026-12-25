@@ -18,12 +18,10 @@ public class CameraController : MonoBehaviour {
         CalculateMousePosition();
 
         if (mouseXPosition < -CalculateSideRange() && transform.position.x > -Destination().x) {
-            Debug.Log("move <-");
             transform.position -= Destination() * (Time.deltaTime * speed);
             transform.position = Clamp();
         }
         else if (mouseXPosition > CalculateSideRange() && transform.position.x < Destination().x) {
-            Debug.Log("move ->");
             transform.position += Destination() * (Time.deltaTime * speed);
             transform.position = Clamp();
         }

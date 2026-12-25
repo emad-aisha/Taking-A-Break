@@ -50,7 +50,8 @@ public class Character : MonoBehaviour {
 
     Task PickATask() {
         // TODO: siwtch back to this once all the types are implemented
-        int randomIndex = Random.Range(0, (int)TaskType.Count);
+        //int randomIndex = Random.Range(0, (int)TaskType.Count);
+        int randomIndex = (int)TaskType.Tea;
         return tasksToWant[(TaskType)randomIndex].GetComponent<Task>();
     }
 
