@@ -22,6 +22,10 @@ public class Task : MonoBehaviour {
     public delegate void StatusHandler(bool done);
     public event StatusHandler OnStatusChanged;
 
+    void Start() {
+        OnStatusChanged(done); // update events
+    }
+
 
     public void FailTask() {
         StressManager.instance.AddStress(stressToAdd);
