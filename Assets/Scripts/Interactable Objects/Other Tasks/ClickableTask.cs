@@ -3,19 +3,20 @@ using UnityEngine;
 
 [RequireComponent(typeof(Task))]
 [RequireComponent(typeof(BoxCollider2D))]
-public class PlantTask : MonoBehaviour {
+public class ClickableTask : MonoBehaviour {
 
-    [SerializeField] GameObject visual;
-    [SerializeField] float waterTimer = 5;
-    bool needsWater = false;
+    GameObject visual;
+    [SerializeField] float waitTimer = 5;
+    bool needsInteraction = false;
 
 
     // TODO: refactor tasks things to be astract and stuff to not repeat these lines
     Task taskComponent;
     void Start() {
+        visual = transform.Find("Visual").gameObject;
         taskComponent = GetComponent<Task>();
         taskComponent.OnStatusChanged += HandleStatusChange;
-        StartCoroutine(WaitUntilNeedsWater());
+        StartCoroutine(Wait());
     }
 
     void HandleStatusChange(bool value) {
@@ -23,19 +24,19 @@ public class PlantTask : MonoBehaviour {
     }
 
     void OnMouseDown() {
-        if (!needsWater) return;
+        if (!needsInteraction) return;
 
-        SetNeedsWater(false);
-        StartCoroutine(WaitUntilNeedsWater());
+        SetNeedsInteraction(false);
+        StartCoroutine(Wait());
     }
 
-    IEnumerator WaitUntilNeedsWater() {
-        yield return new WaitForSeconds(waterTimer);
-        SetNeedsWater(true);
+    IEnumerator Wait() {
+        yield return new WaitForSeconds(waitTimer);
+        SetNeedsInteraction(true);
     }
 
-    void SetNeedsWater(bool value) {
-        needsWater = value;
+    void SetNeedsInteraction(bool value) {
+        needsInteraction = value;
         if (value) taskComponent.StartTask();
         else taskComponent.FinishTaskWithReward();
     }
