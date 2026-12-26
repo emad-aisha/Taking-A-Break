@@ -31,7 +31,7 @@ public class Character : MonoBehaviour {
         }
 
 
-        clipTime = subjectAnimator.runtimeAnimatorController.animationClips[1].length;// to hopefully skip the empty animation
+        clipTime = subjectAnimator.runtimeAnimatorController.animationClips[1].length - 0.05f;
         StartCoroutine(WantTask());
     }
 
