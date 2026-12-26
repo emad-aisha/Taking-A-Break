@@ -88,7 +88,7 @@ public class DeskTask : MonoBehaviour {
         // 0 if full
         if (cleanPercentage <= 0.99) {
             Color finalColor = visualRenderer.color;
-            finalColor.a = ((1 - cleanPercentage) * 0.5f) + 0.5f;
+            finalColor.a = ((1 - cleanPercentage) * 0.8f) + 0.2f; //?
             return finalColor;
         }
         else {
