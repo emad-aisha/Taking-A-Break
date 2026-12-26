@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class Character : MonoBehaviour {
+    private static readonly int WantingHash = Animator.StringToHash("Wanting");
+    [SerializeField] Animator animator;
+
     [Tooltip("Don't forget to keep things in order\n\tTea\n\tDesk\n\tHeadphones")]
     [SerializeField] List<GameObject> serializedTasksToWant;
     Dictionary<TaskType, Task> tasksToWant;
@@ -23,26 +26,27 @@ public class Character : MonoBehaviour {
     }
 
     IEnumerator WantTask() {
-        Debug.Log("thinking..");
         yield return new WaitForSeconds(Random.Range(minWantTimer, maxWantTimer));
         Task wantedTask = PickATask();
         Debug.Log("I want a " + wantedTask.gameObject);
+        animator.SetBool(WantingHash, true);
 
 
         yield return new WaitForSeconds(patienceTimer);
-        Debug.Log("checking " + wantedTask.gameObject);
 
-        // TODO: make these do different things to the wanted task based on task type
         if (wantedTask.GetStatus()) {
             Debug.Log("did task :)");
-            wantedTask.FinishTaskWithReward();
-            wantedTask.StartTask(); // restart task
 
+            wantedTask.FinishTaskWithReward();
+            wantedTask.StartTask();
+
+            animator.SetBool(WantingHash, false);
             yield return new WaitForSeconds(wantedTask.GetBusyTime());
         }
         else {
             Debug.Log("cant do task :(");
-            wantedTask.FailTask(); // add to stress
+            wantedTask.FailTask();
+            animator.SetBool(WantingHash, false);
         }
 
         StartCoroutine(WantTask());
