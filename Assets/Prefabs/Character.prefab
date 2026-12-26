@@ -333,7 +333,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2578444848106934198, guid: a10c0c4980077c74f8b429afbd90a156, type: 3}
+  m_Sprite: {fileID: 1703503267, guid: 8af958ee10a0e0e4e88875cc0bba8eb3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -396,6 +396,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  minWantTimer: 1
-  maxWantTimer: 3
-  patienceTimer: 5
+  minWantTimer: 10
+  maxWantTimer: 15
+  patienceTimer: 10

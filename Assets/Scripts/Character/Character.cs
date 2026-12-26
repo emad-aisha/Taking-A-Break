@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class Character : MonoBehaviour {
+    private static readonly int CompleteTaskHash = Animator.StringToHash("Complete Task");
+    private static readonly int HappyHash = Animator.StringToHash("Happy");
     private static readonly int WantedSubjectHash = Animator.StringToHash("Wanted Subject");
     private static readonly int WantingHash = Animator.StringToHash("Wanting");
     [SerializeField] Animator animator;
@@ -13,9 +15,11 @@ public class Character : MonoBehaviour {
     [Tooltip("Don't forget to keep things in order\n\tTea\n\tDesk\n\tHeadphones")]
     [SerializeField] List<GameObject> serializedTasksToWant;
     Dictionary<TaskType, Task> tasksToWant;
-    [SerializeField] float minWantTimer; // to add some variety
-    [SerializeField] float maxWantTimer; // to add some variety
+    [SerializeField] float minWantTimer;
+    [SerializeField] float maxWantTimer;
     [SerializeField] float patienceTimer = 10; // TODO: think about decreasing this over time?
+
+    float clipTime = 0;
 
 
     void Start() {
@@ -26,6 +30,8 @@ public class Character : MonoBehaviour {
             tasksToWant.Add(currentTask.GetTaskType(), currentTask);
         }
 
+
+        clipTime = subjectAnimator.runtimeAnimatorController.animationClips[1].length;// to hopefully skip the empty animation
         StartCoroutine(WantTask());
     }
 
@@ -39,18 +45,21 @@ public class Character : MonoBehaviour {
         yield return new WaitForSeconds(patienceTimer);
 
         if (wantedTask.GetStatus()) {
-            Debug.Log("did task :)");
             wantedTask.FinishTaskWithReward();
             wantedTask.StartTask();
+            subjectAnimator.SetBool(HappyHash, true);
         }
         else {
-            Debug.Log("cant do task :(");
             wantedTask.FailTask();
+            subjectAnimator.SetBool(HappyHash, false);
         }
 
+        subjectAnimator.SetTrigger(CompleteTaskHash);
+        StartCoroutine(WaitToHideThoughtBubble());
+
         animator.SetBool(WantingHash, false);
-        thoughtAnimator.SetBool(WantingHash, false);
         subjectAnimator.SetInteger(WantedSubjectHash, -1);
+
 
         if (wantedTask.GetStatus()) { yield return new WaitForSeconds(wantedTask.GetBusyTime()); }
         StartCoroutine(WantTask());
@@ -60,6 +69,11 @@ public class Character : MonoBehaviour {
         int randomIndex = Random.Range(0, (int)TaskType.Count);
         subjectAnimator.SetInteger(WantedSubjectHash, randomIndex);
         return tasksToWant[(TaskType)randomIndex].GetComponent<Task>();
+    }
+
+    IEnumerator WaitToHideThoughtBubble() {
+        yield return new WaitForSeconds(clipTime);
+        thoughtAnimator.SetBool(WantingHash, false);
     }
 
 }
