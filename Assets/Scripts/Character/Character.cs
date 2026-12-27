@@ -36,13 +36,12 @@ public class Character : MonoBehaviour {
     }
 
     IEnumerator WantTask() {
-        yield return new WaitForSeconds(Random.Range(minWantTimer, maxWantTimer));
+        yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(Random.Range(minWantTimer, maxWantTimer)));
         Task wantedTask = PickATask();
         animator.SetBool(WantingHash, true);
         thoughtAnimator.SetBool(WantingHash, true);
 
-
-        yield return new WaitForSeconds(patienceTimer);
+        yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(patienceTimer));
 
         if (wantedTask.GetStatus()) {
             wantedTask.FinishTaskWithReward();
@@ -61,7 +60,7 @@ public class Character : MonoBehaviour {
         subjectAnimator.SetInteger(WantedSubjectHash, -1);
 
 
-        if (wantedTask.GetStatus()) { yield return new WaitForSeconds(wantedTask.GetBusyTime()); }
+        if (wantedTask.GetStatus()) { yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(wantedTask.GetBusyTime())); }
         StartCoroutine(WantTask());
     }
 
@@ -72,7 +71,7 @@ public class Character : MonoBehaviour {
     }
 
     IEnumerator WaitToHideThoughtBubble() {
-        yield return new WaitForSeconds(clipTime);
+        yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(clipTime));
         thoughtAnimator.SetBool(WantingHash, false);
     }
 

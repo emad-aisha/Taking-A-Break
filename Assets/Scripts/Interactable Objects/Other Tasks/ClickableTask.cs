@@ -31,7 +31,7 @@ public class ClickableTask : MonoBehaviour {
     }
 
     IEnumerator Wait() {
-        yield return new WaitForSeconds(waitTimer);
+        yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(waitTimer));
         SetNeedsInteraction(true);
     }
 

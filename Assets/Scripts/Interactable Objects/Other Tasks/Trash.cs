@@ -55,7 +55,7 @@ public class Trash : MonoBehaviour {
     }
 
     IEnumerator SetActiveTimer() {
-        yield return new WaitForSeconds(trashSpawnTimer + Random.Range(-trashSpawnVarience, trashSpawnVarience));
+        yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(trashSpawnTimer + Random.Range(-trashSpawnVarience, trashSpawnVarience)));
         SetActive(true);
     }
 

@@ -8,6 +8,7 @@ public class StressManager : MonoBehaviour {
     [SerializeField] float stressMultiplier = 1;
     float stressMeter = 0;
 
+
     public delegate void StressChangedHandler(float stressPercentage);
     public event StressChangedHandler OnStressChanged;
 

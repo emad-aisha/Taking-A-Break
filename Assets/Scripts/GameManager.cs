@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,7 +6,11 @@ public class GameManager : MonoBehaviour {
     public static GameManager instance;
     SettingsData settings;
 
+    [SerializeField] GameObject settingsFallback;
+    [SerializeField] GameObject pauseMenu;
+
     InputAction pauseAction;
+    bool isPaused = false;
 
     void Awake() {
         if (!instance) instance = this;
@@ -19,11 +24,13 @@ public class GameManager : MonoBehaviour {
         settings = FindAnyObjectByType<SettingsData>();
         if (!settings) {
             // to make life easier so i dont have to join from the main menu
-            Debug.LogWarning("Couldn't Find Settings Data. Creating One.");
-            settings = new();
+            Debug.LogWarning("Couldn't Find Settings Data. Using Prefab");
+            GameObject createdSettingsObject = Instantiate(settingsFallback);
+            settings = createdSettingsObject.GetComponent<SettingsData>();
         }
 
         pauseAction = InputActionManager.instance.GetAction("Pause");
+        pauseAction.performed += TogglePauseMenu;
 
         SetSettings();
     }
@@ -34,6 +41,34 @@ public class GameManager : MonoBehaviour {
         settings.SetSFXVolume();
     }
 
+    void TogglePauseMenu(InputAction.CallbackContext context) {
+        isPaused = !isPaused;
+        pauseMenu.SetActive(isPaused); // oops :sob:
+
+        if (isPaused) { TimeManager.instance.StopTrackingTime(); }
+        else { TimeManager.instance.StartTrackingTime(); }
+    }
+
     public bool GetMillisecondsToggle() => settings.GetMillisecondsToggle();
+
+    public void HidePauseMenu() {
+        isPaused = false;
+        pauseMenu.SetActive(isPaused);
+        TimeManager.instance.StartTrackingTime();
+    }
+
+    // for updating settings
+    public void SetMusicVolume(float newVolume) { settings.SetMusicVolume(newVolume); }
+    public void SetSFXVolume(float newVolume) { settings.SetSFXVolume(newVolume); }
+    public void ToggleMilliseconds(bool newToggle) { settings.ToggleMilliseconds(newToggle); }
+
+    // had to rewire waitforseconds cuz pasuing SOMEHOW doesnt work with them :cry:
+    public IEnumerator WaitForPausedSeconds(float secondsToWait) {
+        float totalTimeWaited = 0;
+        while (totalTimeWaited < secondsToWait) {
+            if (!isPaused) totalTimeWaited += Time.deltaTime;
+            yield return null; // wait a frams ig idk
+        }
+    }
 
 }
