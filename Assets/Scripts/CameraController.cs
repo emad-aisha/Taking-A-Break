@@ -2,44 +2,51 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour {
-    // TODO: make the speed increase if continueing to move the same direction
-    [SerializeField] float movementCap;
-    [SerializeField] float sideRangePercent;
-    [SerializeField] float speed = 5;
+    InputAction moveAction;
 
-    InputAction mouseAction;
-    float mouseXPosition;
+    [SerializeField] float smoothTime = 1;
+    [Header("Positions")]
+    [SerializeField] float leftMostX;
+    [SerializeField] float middleX;
+    [SerializeField] float rightMostX;
+    Vector3 originalPosition; // for x and z
+    Vector3 newPosition;
+    int position; // -1, 0, 1
+
+    Vector3 velocity;
 
     void Start() {
-        mouseAction = InputActionManager.instance.GetAction("Mouse Position");
+        originalPosition = transform.position;
+        position = 0;
+        SetNewPosition();
+
+        moveAction = InputActionManager.instance.GetAction("Move");
+        moveAction.performed += HandleMovement;
     }
 
     void Update() {
-        CalculateMousePosition();
-
-        if (mouseXPosition < -CalculateSideRange() && transform.position.x > -Destination().x) {
-            transform.position -= Destination() * (Time.deltaTime * speed);
-            transform.position = Clamp();
+        if (transform.position != newPosition) {
+            transform.position = Vector3.SmoothDamp(transform.position, newPosition, ref velocity, smoothTime);
         }
-        else if (mouseXPosition > CalculateSideRange() && transform.position.x < Destination().x) {
-            transform.position += Destination() * (Time.deltaTime * speed);
-            transform.position = Clamp();
-        }
-
     }
 
-    void CalculateMousePosition() {
-        mouseXPosition = mouseAction.ReadValue<Vector2>().x;
 
-        // 0 -> 1
-        mouseXPosition /= Screen.width;
-        // -0.5 -> 0.5
-        mouseXPosition -= 0.5f;
+    void HandleMovement(InputAction.CallbackContext context) {
+        if (context.ReadValue<Vector2>().x > 0) { // positive means ->
+            position = Mathf.Clamp(position + 1, -1, 1);
+        }
+        else {
+            position = Mathf.Clamp(position - 1, -1, 1);
+        }
+        SetNewPosition();
     }
 
-    Vector3 Destination() => new(movementCap, 0, -10);
-
-    float CalculateSideRange() => 0.5f - sideRangePercent;
-    Vector3 Clamp() => new(Mathf.Clamp(transform.position.x, -movementCap, movementCap), 0, -10);
+    void SetNewPosition() {
+        switch (position) {
+            case -1: newPosition = new(leftMostX, originalPosition.y, originalPosition.z); break;
+            case 0: newPosition = new(middleX, originalPosition.y, originalPosition.z); break;
+            case 1: newPosition = new(rightMostX, originalPosition.y, originalPosition.z); break;
+        }
+    }
 
 }
