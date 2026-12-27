@@ -19,6 +19,9 @@ public class SettingsData : MonoBehaviour {
         sfxVolume = newVolume;
         AudioSystemManager.instance.SetSFXVolume(sfxVolume);
     }
+
+    public void SetMusicVolume() { AudioSystemManager.instance.SetMusicVolume(musicVolume); }
+    public void SetSFXVolume() { AudioSystemManager.instance.SetSFXVolume(sfxVolume); }
     public void ToggleMilliseconds(bool newToggle) { toggleMilliseconds = newToggle; }
 
     // getter

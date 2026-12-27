@@ -19,7 +19,8 @@ public class HUDManager : MonoBehaviour {
         if (Mathf.RoundToInt(milliSeconds) == 100) milliSeconds = 0; // gets rid of this edge case (make the millisecond display hard to look at...)
 
 
-        timeText.text = minutes.ToString() + ":" + seconds.ToString("0#") + ":" + milliSeconds.ToString("0#");
+        timeText.text = minutes.ToString() + ":" + seconds.ToString("0#");
+        if (GameManager.instance.GetMillisecondsToggle()) timeText.text += ":" + milliSeconds.ToString("0#");
     }
 
     void HandleStressChanged(float stressPercentage) {
