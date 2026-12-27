@@ -15,6 +15,9 @@ public class CameraController : MonoBehaviour {
 
     Vector3 velocity;
 
+    public delegate void MeetCharacterHandler();
+    public static event MeetCharacterHandler OnMeetCharacter;
+
     void Start() {
         originalPosition = transform.position;
         position = 0;
@@ -22,11 +25,24 @@ public class CameraController : MonoBehaviour {
 
         moveAction = InputActionManager.instance.GetAction("Move");
         moveAction.performed += HandleMovement;
+
+        StressManager.instance.OnLose += HandleLose;
+    }
+
+    bool isLosing = false;
+    void OnDisable() {
+        OnMeetCharacter = null;
     }
 
     void Update() {
         if (transform.position != newPosition) {
             transform.position = Vector3.SmoothDamp(transform.position, newPosition, ref velocity, smoothTime);
+        }
+
+
+        if (isLosing && (newPosition.x - transform.position.x) < 0.01f) {
+            OnMeetCharacter?.Invoke();
+            isLosing = false;
         }
     }
 
@@ -47,6 +63,13 @@ public class CameraController : MonoBehaviour {
             case 0: newPosition = new(middleX, originalPosition.y, originalPosition.z); break;
             case 1: newPosition = new(rightMostX, originalPosition.y, originalPosition.z); break;
         }
+    }
+
+    void HandleLose() {
+        isLosing = true;
+        smoothTime += 0.1f;
+        position = -1;
+        SetNewPosition();
     }
 
 }

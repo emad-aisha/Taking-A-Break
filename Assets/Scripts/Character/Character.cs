@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class Character : MonoBehaviour {
+    private static readonly int LoseSequenceHash = Animator.StringToHash("Lose Sequence");
     private static readonly int CompleteTaskHash = Animator.StringToHash("Complete Task");
     private static readonly int HappyHash = Animator.StringToHash("Happy");
     private static readonly int WantedSubjectHash = Animator.StringToHash("Wanted Subject");
@@ -21,7 +22,6 @@ public class Character : MonoBehaviour {
 
     float clipTime = 0;
 
-
     void Start() {
         // set tasks to want
         tasksToWant = new();
@@ -33,6 +33,8 @@ public class Character : MonoBehaviour {
 
         clipTime = subjectAnimator.runtimeAnimatorController.animationClips[1].length - 0.05f;
         StartCoroutine(WantTask());
+
+        CameraController.OnMeetCharacter += HandleMeetCharacter;
     }
 
     IEnumerator WantTask() {
@@ -73,6 +75,20 @@ public class Character : MonoBehaviour {
     IEnumerator WaitToHideThoughtBubble() {
         yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(clipTime));
         thoughtAnimator.SetBool(WantingHash, false);
+    }
+
+    void HandleMeetCharacter() {
+        StopAllCoroutines();
+        animator.SetBool(WantingHash, false);
+        thoughtAnimator.SetBool(WantingHash, false);
+        subjectAnimator.SetInteger(WantedSubjectHash, -1);
+        StartCoroutine(LoseSequence());
+    }
+
+    IEnumerator LoseSequence() {
+        yield return new WaitForSecondsRealtime(0.5f);
+        Debug.Log("lose");
+        animator.SetTrigger(LoseSequenceHash);
     }
 
 }

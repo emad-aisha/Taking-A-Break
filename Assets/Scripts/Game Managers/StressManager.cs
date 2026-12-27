@@ -12,15 +12,23 @@ public class StressManager : MonoBehaviour {
     public delegate void StressChangedHandler(float stressPercentage);
     public event StressChangedHandler OnStressChanged;
 
+    public delegate void LoseHandler();
+    public event LoseHandler OnLose;
+
     void Awake() {
         if (instance == null) { instance = this; }
         else {
             Debug.LogWarning("Duplicate Stress Manager found on " + gameObject + ". Deleting Self");
             Destroy(this);
         }
+
+        OnLose += HandleLose;
     }
 
-    void OnDisable() { OnStressChanged = null; }
+    void OnDisable() {
+        OnStressChanged = null;
+        OnLose = null;
+    }
 
     void Update() {
         stressMultiplier = TaskManager.instance.GetUndoneTasks() + 1;
@@ -28,7 +36,7 @@ public class StressManager : MonoBehaviour {
         stressMeter += Time.deltaTime * stressMultiplier;
         OnStressChanged?.Invoke(stressMeter / maxStress);
 
-        if (stressMeter >= maxStress) Debug.Log("Lose");
+        if (stressMeter >= maxStress) OnLose?.Invoke();
     }
 
 
@@ -40,5 +48,10 @@ public class StressManager : MonoBehaviour {
         AddStress(-value);
     }
 
+
+    void HandleLose() {
+        InputActionManager.instance.DisableActionMap();
+        gameObject.SetActive(false);
+    }
 
 }

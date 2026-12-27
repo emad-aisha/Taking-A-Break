@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour {
         pauseAction = InputActionManager.instance.GetAction("Pause");
         pauseAction.performed += TogglePauseMenu;
 
+        StressManager.instance.OnLose += HandleLose;
+
         SetSettings();
     }
 
@@ -63,12 +65,18 @@ public class GameManager : MonoBehaviour {
     public void ToggleMilliseconds(bool newToggle) { settings.ToggleMilliseconds(newToggle); }
 
     // had to rewire waitforseconds cuz pasuing SOMEHOW doesnt work with them :cry:
+    bool lost = false;
     public IEnumerator WaitForPausedSeconds(float secondsToWait) {
         float totalTimeWaited = 0;
         while (totalTimeWaited < secondsToWait) {
             if (!isPaused) totalTimeWaited += Time.deltaTime;
+            if (lost) break;
             yield return null; // wait a frams ig idk
         }
+    }
+
+    void HandleLose() {
+        lost = true;
     }
 
 }
