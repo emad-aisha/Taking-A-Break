@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour {
     public static GameManager instance;
     SettingsData settings;
+
+    InputAction pauseAction;
 
     void Awake() {
         if (!instance) instance = this;
@@ -19,6 +22,8 @@ public class GameManager : MonoBehaviour {
             Debug.LogWarning("Couldn't Find Settings Data. Creating One.");
             settings = new();
         }
+
+        pauseAction = InputActionManager.instance.GetAction("Pause");
 
         SetSettings();
     }
