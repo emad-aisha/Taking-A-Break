@@ -200,8 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  visual: {fileID: 8328520157899093247}
-  waterTimer: 10
+  waitTimer: 5
 --- !u!1 &5853194470128821546
 GameObject:
   m_ObjectHideFlags: 0
@@ -311,8 +310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  visual: {fileID: 7461723791159648260}
-  waterTimer: 5
+  waitTimer: 5
 --- !u!1 &6443030443583269217
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,8 +420,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  visual: {fileID: 1963251567953510960}
-  waterTimer: 4
+  waitTimer: 5
 --- !u!1 &6943191309659392514
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,5 +838,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  visual: {fileID: 6943191309659392514}
-  waterTimer: 15
+  waitTimer: 5

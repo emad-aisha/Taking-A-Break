@@ -11,5 +11,9 @@ public class SceneManager : MonoBehaviour {
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
     }
 
+    public void QuitGame() {
+        Debug.Log("Quit");
+        Application.Quit();
+    }
 
 }
