@@ -2284,6 +2284,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Laptop
       objectReference: {fileID: 0}
+    - target: {fileID: 7019837976755753032, guid: 87113b7dab1774a4fa79b8243574fc42, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2352,8 +2356,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 1788218129}
   - {fileID: 343027079}
-  - {fileID: 5979464374160519793}
   - {fileID: 32037734}
+  - {fileID: 5979464374160519793}
   - {fileID: 784036043}
   - {fileID: 760326937}
   - {fileID: 879257524}
