@@ -93,12 +93,11 @@ public class Character : MonoBehaviour {
         StartCoroutine(LoseSequence());
     }
 
-    [SerializeField] float waitToLoseToTime = 1;
     IEnumerator LoseSequence() {
         yield return new WaitForSecondsRealtime(0.5f);
         Debug.Log("lose");
         animator.SetTrigger(LoseSequenceHash);
-        yield return new WaitForSecondsRealtime(waitToLoseToTime);
+        yield return new WaitForSecondsRealtime(2.5f);
         OnFinishLose?.Invoke();
     }
 

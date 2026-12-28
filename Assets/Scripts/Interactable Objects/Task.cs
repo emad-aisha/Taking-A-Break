@@ -13,6 +13,7 @@ public class Task : MonoBehaviour {
 
     [Header("Stress Values")]
     [Tooltip("This makes stress go DOWN"), SerializeField] float stressToSubtract;
+    [SerializeField, Range(0, 20)] float weight = 1;
 
     [Header("Character Specific Values")]
     [SerializeField] TaskType taskType = TaskType.Null;
@@ -53,5 +54,7 @@ public class Task : MonoBehaviour {
     public bool GetStatus() => done;
     public TaskType GetTaskType() => taskType;
     public float GetBusyTime() => busyTimer;
+
+    public float GetWeight() => weight;
 
 }

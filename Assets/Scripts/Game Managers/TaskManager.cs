@@ -6,6 +6,7 @@ public class TaskManager : MonoBehaviour {
 
     List<Task> tasks;
     int doneTasks = 0;
+    float weightedTasks = 0;
 
     int completedTasks = -19; // to cancel out that it calls this at first
 
@@ -29,8 +30,15 @@ public class TaskManager : MonoBehaviour {
 
     void HandleTaskStatusChange(bool done) {
         int recountedDoneTasks = 0;
+        weightedTasks = 0;
         for (int i = 0; i < tasks.Count; i++) {
-            if (tasks[i].GetStatus()) recountedDoneTasks++;
+            if (tasks[i].GetStatus()) {
+                recountedDoneTasks++;
+                //recountedDoneTasks += tasks[i].GetWeight();
+            }
+            else {
+                weightedTasks += tasks[i].GetWeight();
+            }
         }
         doneTasks = recountedDoneTasks;
     }
@@ -40,7 +48,7 @@ public class TaskManager : MonoBehaviour {
     }
 
     public int GetDoneTasks() => doneTasks;
-    public int GetUndoneTasks() => tasks.Count - doneTasks; // TODO: change to keep weight in mind
+    public float GetUndoneTasks() => weightedTasks; // TODO: change to keep weight in mind
 
     public int GetCompletedTasks() => completedTasks;
 

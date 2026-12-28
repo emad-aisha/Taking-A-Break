@@ -4562,8 +4562,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6321330523354248496, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
-      propertyPath: waitToLoseToTime
-      value: 2.5
+      propertyPath: maxWantTimer
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6321330523354248496, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
       propertyPath: 'serializedTasksToWant.Array.data[0]'
@@ -4946,7 +4946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7019837976755753032, guid: 87113b7dab1774a4fa79b8243574fc42, type: 3}
       propertyPath: m_Name
-      value: Laptop
+      value: Laptop - SCRAPPED
       objectReference: {fileID: 0}
     - target: {fileID: 7019837976755753032, guid: 87113b7dab1774a4fa79b8243574fc42, type: 3}
       propertyPath: m_IsActive
@@ -4978,10 +4978,6 @@ PrefabInstance:
       propertyPath: pauseMenu
       value: 
       objectReference: {fileID: 638405945}
-    - target: {fileID: 2425493017783584911, guid: 2573aaa9b75899e43a69e89d5e5ffead, type: 3}
-      propertyPath: settingsFallback
-      value: 
-      objectReference: {fileID: 2398637428127465494, guid: abc8ab4087343c746b092d77a0ddacda, type: 3}
     - target: {fileID: 6152533390290330158, guid: 2573aaa9b75899e43a69e89d5e5ffead, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

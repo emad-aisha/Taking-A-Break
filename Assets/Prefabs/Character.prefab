@@ -399,3 +399,4 @@ MonoBehaviour:
   minWantTimer: 10
   maxWantTimer: 15
   patienceTimer: 10
+  waitToLoseToTime: 2.5

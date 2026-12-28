@@ -44,3 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acd4513747cce4c4bb00aba9bc0203d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  settingsFallback: {fileID: 2398637428127465494, guid: abc8ab4087343c746b092d77a0ddacda, type: 3}
+  pauseMenu: {fileID: 0}

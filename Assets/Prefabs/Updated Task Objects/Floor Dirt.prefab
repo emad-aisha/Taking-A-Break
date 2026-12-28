@@ -83,7 +83,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 3
+  stressToSubtract: 7
+  weight: 0.66
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -145,7 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
-  waitTimer: 15
+  waitTimer: 18
 --- !u!1 &1641535164896093520
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,7 +285,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 4
+  stressToSubtract: 7
+  weight: 0.66
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -346,7 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
-  waitTimer: 25
+  waitTimer: 22
 --- !u!1 &4239533783300720346
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,7 +396,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 2
+  stressToSubtract: 7
+  weight: 0.66
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -456,7 +459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
-  waitTimer: 10
+  waitTimer: 24
 --- !u!1 &5100215858167747123
 GameObject:
   m_ObjectHideFlags: 0
@@ -505,7 +508,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 5
+  stressToSubtract: 7
+  weight: 0.66
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -613,7 +617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
-  waitTimer: 5
+  waitTimer: 20
 --- !u!1 &5437936427241931997
 GameObject:
   m_ObjectHideFlags: 0
@@ -1025,7 +1029,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 2
+  stressToSubtract: 7
+  weight: 0.66
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -1087,4 +1092,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
-  waitTimer: 20
+  waitTimer: 21

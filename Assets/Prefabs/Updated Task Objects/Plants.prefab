@@ -138,7 +138,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 7
+  stressToSubtract: 10
+  weight: 2.5
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -200,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  waitTimer: 5
+  waitTimer: 20
 --- !u!1 &5853194470128821546
 GameObject:
   m_ObjectHideFlags: 0
@@ -248,7 +249,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 4
+  stressToSubtract: 10
+  weight: 2.5
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -310,7 +312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  waitTimer: 5
+  waitTimer: 12
 --- !u!1 &6443030443583269217
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,7 +360,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 5
+  stressToSubtract: 10
+  weight: 2.5
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -420,7 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  waitTimer: 5
+  waitTimer: 17
 --- !u!1 &6943191309659392514
 GameObject:
   m_ObjectHideFlags: 0
@@ -776,7 +779,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
-  stressToSubtract: 3
+  stressToSubtract: 10
+  weight: 2.5
   taskType: -1
   busyTimer: 3
   stressToAdd: 0
@@ -838,4 +842,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTask
-  waitTimer: 5
+  waitTimer: 10
