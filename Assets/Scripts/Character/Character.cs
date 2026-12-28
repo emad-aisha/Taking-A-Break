@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.Serialization.Formatters;
 using UnityEngine;
 
 public class Character : MonoBehaviour {
@@ -20,6 +21,9 @@ public class Character : MonoBehaviour {
     [SerializeField] float maxWantTimer;
     [SerializeField] float patienceTimer = 10; // TODO: think about decreasing this over time?
 
+    public delegate void FinishLoseHandler();
+    public static event FinishLoseHandler OnFinishLose;
+
     float clipTime = 0;
 
     void Start() {
@@ -35,6 +39,10 @@ public class Character : MonoBehaviour {
         StartCoroutine(WantTask());
 
         CameraController.OnMeetCharacter += HandleMeetCharacter;
+    }
+
+    void OnDisable() {
+        OnFinishLose = null;
     }
 
     IEnumerator WantTask() {
@@ -85,10 +93,13 @@ public class Character : MonoBehaviour {
         StartCoroutine(LoseSequence());
     }
 
+    [SerializeField] float waitToLoseToTime = 1;
     IEnumerator LoseSequence() {
         yield return new WaitForSecondsRealtime(0.5f);
         Debug.Log("lose");
         animator.SetTrigger(LoseSequenceHash);
+        yield return new WaitForSecondsRealtime(waitToLoseToTime);
+        OnFinishLose?.Invoke();
     }
 
 }

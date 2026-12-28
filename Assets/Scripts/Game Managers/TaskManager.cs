@@ -7,6 +7,8 @@ public class TaskManager : MonoBehaviour {
     List<Task> tasks;
     int doneTasks = 0;
 
+    int completedTasks = -19; // to cancel out that it calls this at first
+
     void Awake() {
         if (instance == null) { instance = this; }
         else {
@@ -21,6 +23,7 @@ public class TaskManager : MonoBehaviour {
         for (int i = 0; i < tasks.Count; i++) {
             if (tasks[i].GetStatus()) doneTasks++;
             tasks[i].OnStatusChanged += HandleTaskStatusChange;
+            tasks[i].OnStatusChanged += HandleTaskStatusComplete;
         }
     }
 
@@ -32,8 +35,13 @@ public class TaskManager : MonoBehaviour {
         doneTasks = recountedDoneTasks;
     }
 
-    public int GetDoneTasks() => doneTasks;
-    public int GetUndoneTasks() => tasks.Count - doneTasks;
+    void HandleTaskStatusComplete(bool done) {
+        if (done) completedTasks++;
+    }
 
+    public int GetDoneTasks() => doneTasks;
+    public int GetUndoneTasks() => tasks.Count - doneTasks; // TODO: change to keep weight in mind
+
+    public int GetCompletedTasks() => completedTasks;
 
 }

@@ -24,6 +24,8 @@ public class TimeManager : MonoBehaviour {
     void Start() {
         isTrackingTime = true;
         trackedTime = 0;
+
+        StressManager.instance.OnLose += HandleLose;
     }
 
     void OnDisable() { OnTimeChanged = null; }
@@ -35,6 +37,9 @@ public class TimeManager : MonoBehaviour {
         }
     }
 
+    void HandleLose() {
+        isTrackingTime = false;
+    }
 
     // for pausing / losing
     public void StartTrackingTime() {
