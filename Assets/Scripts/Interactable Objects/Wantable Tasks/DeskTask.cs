@@ -11,39 +11,24 @@ public class DeskTask : MonoBehaviour {
     [SerializeField] float wipeTime = 1;
     float internalWipeTimer;
 
-    [Tooltip("The time it take for dirt to accumulate")]
-    [SerializeField] float dirtTime;
     [SerializeField] float cleanMultiplier = 3;
-    float internalDirtTimer;
 
     bool isDirty = false;
 
     void Start() {
         taskComponent = GetComponent<Task>();
         visualRenderer = visual.GetComponent<SpriteRenderer>();
+
+        taskComponent.OnStatusChanged += HandleStatusChange;
     }
 
-
-    void Update() {
-        if (isDirty) return;
-
-        internalDirtTimer += Time.deltaTime;
-        if (!visual.activeSelf) visual.SetActive(true);
-
-        visualRenderer.color = GettingDirtyColor();
-
-        // update dirt if timer reached
-        if (internalDirtTimer < dirtTime) return;
-        SetIsDirty(true);
+    void HandleStatusChange(bool done) {
+        SetIsDirty(!done);
     }
-
 
     // cleaning
     void OnMouseDrag() {
-        if (!isDirty) {
-            internalDirtTimer -= Time.deltaTime * cleanMultiplier;
-            return;
-        }
+        if (!isDirty) { return; }
 
         internalWipeTimer += Time.deltaTime;
         visualRenderer.color = GettingCleanColor();
@@ -51,35 +36,16 @@ public class DeskTask : MonoBehaviour {
         if (internalWipeTimer >= wipeTime) {
             SetIsDirty(false);
             internalWipeTimer = 0;
-            internalDirtTimer = 0;
         }
 
         UpdateStatus();
     }
 
     void UpdateStatus() {
-        if (!isDirty) taskComponent.FinishTaskWithoutReward();
+        if (!isDirty) taskComponent.FinishTaskWithReward();
         else taskComponent.StartTask();
     }
 
-
-    // getting properly alpha values
-    Color GettingDirtyColor() {
-        float dirtPercentage = internalDirtTimer / dirtTime;
-
-        // 0 -> 0.5 (based off timer)
-        // 1 if full
-        if (dirtPercentage <= 0.99) {
-            Color finalColor = visualRenderer.color;
-            finalColor.a = dirtPercentage * 0.3f; // turned down from 0.5 -> 0.3 cuz it looked TOO dirty
-            return finalColor;
-        }
-        else {
-            Color finalColor = visualRenderer.color;
-            finalColor.a = 1;
-            return finalColor;
-        }
-    }
 
     Color GettingCleanColor() {
         float cleanPercentage = internalWipeTimer / wipeTime;

@@ -88,7 +88,7 @@ public class Character : MonoBehaviour {
     void HandleMeetCharacter() {
         StopAllCoroutines();
         animator.SetBool(WantingHash, false);
-        thoughtAnimator.SetBool(WantingHash, false);
+        thoughtAnimator.SetTrigger(LoseSequenceHash);
         subjectAnimator.SetInteger(WantedSubjectHash, -1);
         StartCoroutine(LoseSequence());
     }

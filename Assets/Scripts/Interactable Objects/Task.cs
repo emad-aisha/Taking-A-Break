@@ -12,6 +12,7 @@ public class Task : MonoBehaviour {
     bool done = true;
 
     [Header("Stress Values")]
+    [SerializeField] bool startDone = true;
     [Tooltip("This makes stress go DOWN"), SerializeField] float stressToSubtract;
     [SerializeField, Range(0, 20)] float weight = 1;
 
@@ -24,7 +25,8 @@ public class Task : MonoBehaviour {
     public event StatusHandler OnStatusChanged;
 
     void Start() {
-        OnStatusChanged(done); // update events
+        done = startDone;
+        OnStatusChanged(startDone); // update events
     }
 
 

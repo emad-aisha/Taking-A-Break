@@ -4598,6 +4598,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Dirt
       objectReference: {fileID: 0}
+    - target: {fileID: 5100215858167747123, guid: 9bf6826ec1c9b104d8be10e2d4c630d8, type: 3}
+      propertyPath: m_Name
+      value: Floor Dirt 1 (TOO HARD TO SEE)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5100215858167747123, guid: 9bf6826ec1c9b104d8be10e2d4c630d8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8447847129790362958, guid: 9bf6826ec1c9b104d8be10e2d4c630d8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4780,6 +4788,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 170469763}
     m_Modifications:
+    - target: {fileID: 648452256491815887, guid: 1ed7777485d6b854a91b89b5298f59e6, type: 3}
+      propertyPath: m_Name
+      value: Dust 1 Book (TOO HARD TO SEE)
+      objectReference: {fileID: 0}
+    - target: {fileID: 648452256491815887, guid: 1ed7777485d6b854a91b89b5298f59e6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1013191219687074233, guid: 1ed7777485d6b854a91b89b5298f59e6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4885,6 +4901,14 @@ PrefabInstance:
     - target: {fileID: 7066771578024428328, guid: f94711cbb8f74ee47851a6626699bb85, type: 3}
       propertyPath: m_Name
       value: Headphones Task
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000654548652449743, guid: f94711cbb8f74ee47851a6626699bb85, type: 3}
+      propertyPath: weight
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000654548652449743, guid: f94711cbb8f74ee47851a6626699bb85, type: 3}
+      propertyPath: startDone
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5079,6 +5103,10 @@ PrefabInstance:
     - target: {fileID: 8005216929065856343, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}
       propertyPath: m_Name
       value: Tea Task
+      objectReference: {fileID: 0}
+    - target: {fileID: 8646320228538602503, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}
+      propertyPath: startDone
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
