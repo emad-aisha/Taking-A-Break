@@ -2651,8 +2651,20 @@ PrefabInstance:
       value: -33.866665
       objectReference: {fileID: 0}
     - target: {fileID: 2271751284487255036, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.465
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271751284487255036, guid: 830ac22e7317a944580dca802410a84e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271751284487255036, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.465
+      objectReference: {fileID: 0}
+    - target: {fileID: 2400380277350755228, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.465
       objectReference: {fileID: 0}
     - target: {fileID: 2400380277350755228, guid: 830ac22e7317a944580dca802410a84e, type: 3}
       propertyPath: m_AnchorMax.y
