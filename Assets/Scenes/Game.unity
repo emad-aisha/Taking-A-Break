@@ -1111,10 +1111,10 @@ RectTransform:
   - {fileID: 1520139154}
   m_Father: {fileID: 1659047091}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 144}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 693.5018, y: -50}
+  m_SizeDelta: {x: 266.24542, y: 144}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &438990745
 MonoBehaviour:
@@ -1244,10 +1244,10 @@ RectTransform:
   - {fileID: 1403776315}
   m_Father: {fileID: 1659047091}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 144}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 106.49817, y: -50}
+  m_SizeDelta: {x: 266.24542, y: 144}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &452242969
 MonoBehaviour:
@@ -4043,6 +4043,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 9088365725159140241, guid: feb4f04c83e0cf544bdb6a3208f77bc4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4633,10 +4637,10 @@ RectTransform:
   - {fileID: 802875062}
   m_Father: {fileID: 1659047091}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 160}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 399.99997, y: -50}
+  m_SizeDelta: {x: 522.86755, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1391280903
 MonoBehaviour:
@@ -5854,7 +5858,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1776022032
 RectTransform:
   m_ObjectHideFlags: 0
