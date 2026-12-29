@@ -185,7 +185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
   startDone: 0
-  stressToSubtract: 10
+  stressToSubtract: 15
   weight: 1
   taskType: 2
   busyTimer: 15

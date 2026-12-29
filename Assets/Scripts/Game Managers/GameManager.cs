@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour {
     public static GameManager instance;
     SettingsData settings;
 
+    [SerializeField] GameObject tutorialMenu;
     [SerializeField] GameObject settingsFallback;
     [SerializeField] GameObject pauseMenu;
 
@@ -44,11 +45,21 @@ public class GameManager : MonoBehaviour {
     }
 
     void TogglePauseMenu(InputAction.CallbackContext context) {
+        if (IgnorePause()) return;
+
         isPaused = !isPaused;
+        Pause();
+    }
+
+    void Pause() {
         pauseMenu.SetActive(isPaused); // oops :sob:
 
         if (isPaused) { TimeManager.instance.StopTrackingTime(); }
         else { TimeManager.instance.StartTrackingTime(); }
+    }
+
+    bool IgnorePause() {
+        return tutorialMenu.activeSelf;
     }
 
     public bool GetMillisecondsToggle() => settings.GetMillisecondsToggle();
