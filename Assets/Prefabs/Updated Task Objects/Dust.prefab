@@ -111,6 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
+  incompleteTaskVisualName: Visual
   waitTimer: 29
 --- !u!1 &3483196256583552847
 GameObject:
@@ -160,12 +161,12 @@ GameObject:
   - component: {fileID: 3854155055964764011}
   - component: {fileID: 5110470029089953779}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: Outline Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3854155055964764011
 Transform:
   m_ObjectHideFlags: 0
@@ -251,12 +252,12 @@ GameObject:
   - component: {fileID: 6597939858114064877}
   - component: {fileID: 6309218742811941997}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: Outline Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6597939858114064877
 Transform:
   m_ObjectHideFlags: 0
@@ -342,12 +343,12 @@ GameObject:
   - component: {fileID: 8028339219488492180}
   - component: {fileID: 6344708529870177457}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: Outline Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8028339219488492180
 Transform:
   m_ObjectHideFlags: 0
@@ -434,6 +435,7 @@ GameObject:
   - component: {fileID: 304017696304459739}
   - component: {fileID: 6509119791983234784}
   - component: {fileID: 968083022062002720}
+  - component: {fileID: 2973309254491434484}
   m_Layer: 0
   m_Name: Dust Right Medal
   m_TagString: Untagged
@@ -533,7 +535,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
+  incompleteTaskVisualName: Outline Visual
   waitTimer: 25
+--- !u!114 &2973309254491434484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5979495132982709299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hover
+  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
+  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &6073840702132205633
 GameObject:
   m_ObjectHideFlags: 0
@@ -546,6 +563,7 @@ GameObject:
   - component: {fileID: 8182672589739244317}
   - component: {fileID: 7562791854300355115}
   - component: {fileID: 4992819728219383793}
+  - component: {fileID: 814040662700860532}
   m_Layer: 0
   m_Name: Dust Big Trophy
   m_TagString: Untagged
@@ -645,7 +663,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
+  incompleteTaskVisualName: Outline Visual
   waitTimer: 20
+--- !u!114 &814040662700860532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6073840702132205633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hover
+  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
+  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &6375604012728043892
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,6 +691,7 @@ GameObject:
   - component: {fileID: 4577451097825824616}
   - component: {fileID: 6946168581972628722}
   - component: {fileID: 5981346342104255945}
+  - component: {fileID: 6185877597945928109}
   m_Layer: 0
   m_Name: Dust Ribbon
   m_TagString: Untagged
@@ -757,7 +791,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
+  incompleteTaskVisualName: Outline Visual
   waitTimer: 26
+--- !u!114 &6185877597945928109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6375604012728043892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hover
+  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
+  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &7172753061203841497
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,12 +818,12 @@ GameObject:
   - component: {fileID: 895138405923639402}
   - component: {fileID: 268183814766245429}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: Outline Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &895138405923639402
 Transform:
   m_ObjectHideFlags: 0
@@ -861,6 +910,7 @@ GameObject:
   - component: {fileID: 91118907168640491}
   - component: {fileID: 2947847131432225836}
   - component: {fileID: 2139912205004872728}
+  - component: {fileID: 703177840653424090}
   m_Layer: 0
   m_Name: Dust Small Trophy
   m_TagString: Untagged
@@ -960,7 +1010,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
+  incompleteTaskVisualName: Outline Visual
   waitTimer: 23
+--- !u!114 &703177840653424090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8011734317586162184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hover
+  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
+  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &8215783122726650246
 GameObject:
   m_ObjectHideFlags: 0
@@ -973,6 +1038,7 @@ GameObject:
   - component: {fileID: 6343083703261415986}
   - component: {fileID: 5324797724686746580}
   - component: {fileID: 8173294214207024397}
+  - component: {fileID: 1272412780957382471}
   m_Layer: 0
   m_Name: Dust Left Medal
   m_TagString: Untagged
@@ -1072,7 +1138,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627dac7148b50674c8b1060a88c0f8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
+  incompleteTaskVisualName: Outline Visual
   waitTimer: 18
+--- !u!114 &1272412780957382471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8215783122726650246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hover
+  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
+  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &8277849404917189639
 GameObject:
   m_ObjectHideFlags: 0
@@ -1084,12 +1165,12 @@ GameObject:
   - component: {fileID: 5157723506763410829}
   - component: {fileID: 3054931307057499689}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: Outline Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5157723506763410829
 Transform:
   m_ObjectHideFlags: 0
@@ -1180,7 +1261,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &790953035459972004
 Transform:
   m_ObjectHideFlags: 0

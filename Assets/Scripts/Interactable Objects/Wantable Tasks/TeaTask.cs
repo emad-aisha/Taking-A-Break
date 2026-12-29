@@ -14,6 +14,14 @@ public class TeaTask : MonoBehaviour {
 
     void OnMouseDown() { taskComponent.FinishTaskWithoutReward(); }
 
+    void OnMouseEnter() {
+        Debug.Log("hoering tea");
+    }
+
+    void OnMouseExit() {
+        Debug.Log("stopped hoering tea");
+    }
+
 
     void HandleStatusChange(bool value) { visual.SetActive(value); }
 

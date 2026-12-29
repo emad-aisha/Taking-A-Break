@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 4108508231861268577}
   - component: {fileID: 685839279004983421}
   - component: {fileID: 6761720928914493055}
+  - component: {fileID: 1714369401133448641}
   m_Layer: 0
   m_Name: Desk Task
   m_TagString: Untagged
@@ -138,6 +139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 20
   weight: 5
   taskType: 1
@@ -203,5 +205,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeskTask
   visual: {fileID: 4311605727326838879}
   wipeTime: 1
-  dirtTime: 5
   cleanMultiplier: 5
+--- !u!114 &1714369401133448641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7686148130316316518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hover
+  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
+  overridenSpriteHighlighter: {fileID: 7940511019487346930}

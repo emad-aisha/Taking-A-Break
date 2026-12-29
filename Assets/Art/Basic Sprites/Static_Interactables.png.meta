@@ -73,7 +73,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -123,11 +123,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Static_interactables_0
+      name: Plant_Desk_Left
       rect:
         serializedVersion: 2
         x: 335
@@ -135,7 +148,7 @@ TextureImporter:
         width: 15
         height: 23
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -149,7 +162,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Static_interactables_1
+      name: Plant_Desk_Right
       rect:
         serializedVersion: 2
         x: 356
@@ -157,7 +170,7 @@ TextureImporter:
         width: 18
         height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -171,29 +184,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Static_interactables_2
-      rect:
-        serializedVersion: 2
-        x: 522
-        y: 84
-        width: 67
-        height: 103
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6fe087eb023539620800000000000000
-      internalID: 2779656795117326070
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Static_interactables_3
+      name: Plant_Near_Curtain
       rect:
         serializedVersion: 2
         x: 143
@@ -201,7 +192,7 @@ TextureImporter:
         width: 38
         height: 58
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -215,73 +206,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Static_interactables_4
-      rect:
-        serializedVersion: 2
-        x: 281
-        y: 138
-        width: 47
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8445bb437dc734ca0800000000000000
-      internalID: -6033841812001827768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Static_interactables_5
-      rect:
-        serializedVersion: 2
-        x: 583
-        y: 103
-        width: 19
-        height: 52
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 953d2c1324b7522c0800000000000000
-      internalID: -4457020731980328103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Static_interactables_6
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 61
-        width: 83
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3f386eea02f5b4290800000000000000
-      internalID: -7905120126940838925
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Static_interactables_7
+      name: Trash
       rect:
         serializedVersion: 2
         x: 399
@@ -289,7 +214,7 @@ TextureImporter:
         width: 35
         height: 45
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -303,7 +228,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Static_interactables_8
+      name: Empty_Tea_Mug
       rect:
         serializedVersion: 2
         x: 61
@@ -311,7 +236,7 @@ TextureImporter:
         width: 21
         height: 23
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -325,7 +250,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Static_interactables_9
+      name: Plant_Flower
       rect:
         serializedVersion: 2
         x: 99
@@ -333,7 +258,7 @@ TextureImporter:
         width: 30
         height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -342,6 +267,28 @@ TextureImporter:
       bones: []
       spriteID: 3836f9417013e4e70800000000000000
       internalID: 9101265803442873219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laptop
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 138
+        width: 47
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 166f2e66d95ff544aa0b3824e31618a2
+      internalID: -1193907476
       vertices: []
       indices: 
       edges: []
@@ -360,16 +307,17 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Static_interactables_0: 5761265059311721718
-      Static_interactables_1: 643377058334731830
+      Empty_Tea_Mug: -7253587508259618856
+      Laptop: -1193907476
+      Plant_Desk_Left: 5761265059311721718
+      Plant_Desk_Right: 643377058334731830
+      Plant_Flower: 9101265803442873219
+      Plant_Near_Curtain: -8855263914993442323
       Static_interactables_2: 2779656795117326070
-      Static_interactables_3: -8855263914993442323
       Static_interactables_4: -6033841812001827768
       Static_interactables_5: -4457020731980328103
       Static_interactables_6: -7905120126940838925
-      Static_interactables_7: -7588442971471875186
-      Static_interactables_8: -7253587508259618856
-      Static_interactables_9: 9101265803442873219
+      Trash: -7588442971471875186
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

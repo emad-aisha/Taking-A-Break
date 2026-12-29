@@ -29,7 +29,6 @@ public class Task : MonoBehaviour {
         OnStatusChanged(startDone); // update events
     }
 
-
     public void FailTask() {
         StressManager.instance.AddStress(stressToAdd);
     }
