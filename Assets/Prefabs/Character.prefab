@@ -397,6 +397,5 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   minWantTimer: 10
-  maxWantTimer: 15
+  maxWantTimer: 20
   patienceTimer: 10
-  waitToLoseToTime: 2.5

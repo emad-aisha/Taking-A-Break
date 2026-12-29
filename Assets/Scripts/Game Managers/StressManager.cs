@@ -5,7 +5,8 @@ public class StressManager : MonoBehaviour {
     public static StressManager instance;
 
     [SerializeField] float maxStress = 100;
-    [SerializeField] float stressMultiplier = 1;
+    [SerializeField] float stressMultiplier = 0.5f;
+    float generalStressGain;
     float stressMeter = 0;
 
 
@@ -23,6 +24,7 @@ public class StressManager : MonoBehaviour {
         }
 
         OnLose += HandleLose;
+        generalStressGain = stressMultiplier;
     }
 
     void OnDisable() {
@@ -31,7 +33,7 @@ public class StressManager : MonoBehaviour {
     }
 
     void Update() {
-        stressMultiplier = TaskManager.instance.GetUndoneTasks() + 1;
+        stressMultiplier = TaskManager.instance.GetUndoneTasks() + generalStressGain;
 
         stressMeter += Time.deltaTime * stressMultiplier;
         OnStressChanged?.Invoke(stressMeter / maxStress);

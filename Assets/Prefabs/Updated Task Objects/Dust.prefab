@@ -13,12 +13,12 @@ GameObject:
   - component: {fileID: 838323058938810831}
   - component: {fileID: 5587673052822836893}
   m_Layer: 0
-  m_Name: Dust 1 Book
+  m_Name: Dust 1 Book (TOO HARD TO SEE)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6924693502885475799
 Transform:
   m_ObjectHideFlags: 0
@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 5
   weight: 0.04
   taskType: -1
@@ -468,6 +469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 5
   weight: 0.04
   taskType: -1
@@ -579,6 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 5
   weight: 0.04
   taskType: -1
@@ -690,6 +693,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 5
   weight: 0.04
   taskType: -1
@@ -892,6 +896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 5
   weight: 0.04
   taskType: -1
@@ -1003,6 +1008,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 1
   stressToSubtract: 5
   weight: 0.04
   taskType: -1

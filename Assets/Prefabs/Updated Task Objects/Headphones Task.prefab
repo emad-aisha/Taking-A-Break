@@ -184,8 +184,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc678baa5f07e14d94b0dbcef1435a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
+  startDone: 0
   stressToSubtract: 10
-  weight: 2
+  weight: 1
   taskType: 2
   busyTimer: 15
   stressToAdd: 10

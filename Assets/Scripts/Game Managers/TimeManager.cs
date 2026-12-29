@@ -22,10 +22,10 @@ public class TimeManager : MonoBehaviour {
     }
 
     void Start() {
-        isTrackingTime = true;
-        trackedTime = 0;
+        StopTrackingTime();
 
         StressManager.instance.OnLose += HandleLose;
+        OnTimeChanged?.Invoke(trackedTime);
     }
 
     void OnDisable() { OnTimeChanged = null; }
