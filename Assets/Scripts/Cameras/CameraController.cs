@@ -39,7 +39,6 @@ public class CameraController : MonoBehaviour {
             transform.position = Vector3.SmoothDamp(transform.position, newPosition, ref velocity, smoothTime);
         }
 
-
         if (isLosing && (newPosition.x - transform.position.x) < 0.01f) {
             OnMeetCharacter?.Invoke();
             isLosing = false;

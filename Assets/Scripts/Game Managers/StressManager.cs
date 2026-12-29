@@ -9,6 +9,8 @@ public class StressManager : MonoBehaviour {
     float generalStressGain;
     float stressMeter = 0;
 
+    bool stopTracking = false;
+
 
     public delegate void StressChangedHandler(float stressPercentage);
     public event StressChangedHandler OnStressChanged;
@@ -33,6 +35,7 @@ public class StressManager : MonoBehaviour {
     }
 
     void Update() {
+        if (stopTracking) return;
         stressMultiplier = TaskManager.instance.GetUndoneTasks() + generalStressGain;
 
         stressMeter += Time.deltaTime * stressMultiplier;
@@ -49,6 +52,9 @@ public class StressManager : MonoBehaviour {
     public void SubtractStress(float value) {
         AddStress(-value);
     }
+
+    public void StopTracking() { stopTracking = true; }
+    public void StartTracking() { stopTracking = false; }
 
 
     void HandleLose() {

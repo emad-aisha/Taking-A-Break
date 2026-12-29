@@ -43,12 +43,12 @@ public class TimeManager : MonoBehaviour {
 
     // for pausing / losing
     public void StartTrackingTime() {
-        StressManager.instance.gameObject.SetActive(true);
+        StressManager.instance.StartTracking();
         Time.timeScale = ogTimeScale;
         isTrackingTime = true;
     }
     public void StopTrackingTime() {
-        StressManager.instance.gameObject.SetActive(false);
+        StressManager.instance.StopTracking();
         Time.timeScale = 0;
         isTrackingTime = false;
     }

@@ -8,7 +8,7 @@ public class TaskManager : MonoBehaviour {
     int doneTasks = 0;
     float weightedTasks = 0;
 
-    int completedTasks = -14; // this is a garbage way of doing this :sob:
+    int completedTasks = -16; // this is a garbage way of doing this :sob:
 
     void Awake() {
         if (instance == null) { instance = this; }

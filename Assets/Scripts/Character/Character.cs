@@ -88,14 +88,14 @@ public class Character : MonoBehaviour {
     void HandleMeetCharacter() {
         StopAllCoroutines();
         animator.SetBool(WantingHash, false);
-        thoughtAnimator.SetTrigger(LoseSequenceHash);
+        thoughtAnimator.SetBool(WantingHash, false);
         subjectAnimator.SetInteger(WantedSubjectHash, -1);
+        subjectAnimator.SetTrigger(LoseSequenceHash);
         StartCoroutine(LoseSequence());
     }
 
     IEnumerator LoseSequence() {
         yield return new WaitForSecondsRealtime(0.5f);
-        Debug.Log("lose");
         animator.SetTrigger(LoseSequenceHash);
         yield return new WaitForSecondsRealtime(2.5f);
         OnFinishLose?.Invoke();
