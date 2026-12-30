@@ -7,7 +7,6 @@ public class TrashCan : MonoBehaviour {
     Task taskComponent;
 
     [SerializeField] List<Trash> trashObjects;
-    int oldTrashActivity = 0;
 
     void Awake() {
         taskComponent = GetComponent<Task>();
@@ -21,16 +20,9 @@ public class TrashCan : MonoBehaviour {
     }
 
 
-    void CheckTrashActivity(bool ignore) {
-        int trashActive = 0;
-
-        foreach (Trash trash in trashObjects) {
-            if (trash.GetActive()) { trashActive++; }
-        }
-        if (trashActive > 0 && oldTrashActivity > trashActive) taskComponent.FinishTaskWithReward(); // reward for each trash thrown out
-        else if (trashActive > 0) taskComponent.StartTask();
-
-        oldTrashActivity = trashActive;
+    void CheckTrashActivity(bool value) {
+        if (!value) taskComponent.FinishTaskWithReward(); // reward for each trash thrown out
+        else taskComponent.StartTask();
     }
 
 }
