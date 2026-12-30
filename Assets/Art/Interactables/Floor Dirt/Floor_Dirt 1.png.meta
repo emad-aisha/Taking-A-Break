@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -105,93 +105,40 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Floor_Dirt - 2_0
+      name: Floor_Dirt 1_0
       rect:
         serializedVersion: 2
-        x: 137
-        y: 74
-        width: 44
-        height: 20
+        x: 0
+        y: 0
+        width: 640
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bc613ea5d0a845620800000000000000
-      internalID: 2761984261448996555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Floor_Dirt - 2_1
-      rect:
-        serializedVersion: 2
-        x: 165
-        y: 79
-        width: 10
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cf5955e2629bfff50800000000000000
-      internalID: 6917451126301627900
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Floor_Dirt - 2_2
-      rect:
-        serializedVersion: 2
-        x: 178
-        y: 74
-        width: 63
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 03db2419afbca3f20800000000000000
-      internalID: 3403256745471163696
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Floor_Dirt - 2_3
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 79
-        width: 12
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 94738197ac7c058f0800000000000000
-      internalID: -553723081737619639
+      spriteID: 8ae5bd65cd5ffb84d952d2693ec68d4e
+      internalID: -1273803674
       vertices: []
       indices: 
       edges: []
@@ -214,6 +161,7 @@ TextureImporter:
       Floor_Dirt - 2_1: 6917451126301627900
       Floor_Dirt - 2_2: 3403256745471163696
       Floor_Dirt - 2_3: -553723081737619639
+      Floor_Dirt 1_0: -1273803674
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

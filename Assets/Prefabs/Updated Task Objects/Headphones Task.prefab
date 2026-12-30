@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103,7 +103,6 @@ GameObject:
   - component: {fileID: 5730654917899573970}
   - component: {fileID: 8000654548652449743}
   - component: {fileID: 4862608106048933816}
-  - component: {fileID: 2105317376670727087}
   m_Layer: 0
   m_Name: Headphones Task
   m_TagString: Untagged
@@ -204,17 +203,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Headphones
   visual: {fileID: 368008070364540584}
---- !u!114 &2105317376670727087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7066771578024428328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hover
-  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
-  overridenSpriteHighlighter: {fileID: 0}

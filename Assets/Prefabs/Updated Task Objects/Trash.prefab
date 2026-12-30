@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3558862532397464585}
   - component: {fileID: 6908081300545778608}
   - component: {fileID: 3726264224746665178}
-  - component: {fileID: 5515991590194599661}
   m_Layer: 0
   m_Name: Trash 1
   m_TagString: Untagged
@@ -99,20 +98,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.6, y: 0.65}
   m_EdgeRadius: 0
---- !u!114 &5515991590194599661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1255150083951137992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hover
-  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
-  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &1332081713011537502
 GameObject:
   m_ObjectHideFlags: 0
@@ -215,7 +200,6 @@ GameObject:
   - component: {fileID: 6209922383945035465}
   - component: {fileID: 2124581809139948285}
   - component: {fileID: 4044145218927279434}
-  - component: {fileID: 3250016133554989828}
   m_Layer: 0
   m_Name: Trash 3
   m_TagString: Untagged
@@ -303,20 +287,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.6, y: 0.6}
   m_EdgeRadius: 0
---- !u!114 &3250016133554989828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2590129931474344670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hover
-  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
-  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &2882095764327462947
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,7 +345,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -537,7 +507,6 @@ GameObject:
   - component: {fileID: 4351649693278619284}
   - component: {fileID: 6486056121259247819}
   - component: {fileID: 7011088201071157961}
-  - component: {fileID: 6476496252188407923}
   m_Layer: 0
   m_Name: Trash 2
   m_TagString: Untagged
@@ -625,20 +594,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.6, y: 0.65}
   m_EdgeRadius: 0
---- !u!114 &6476496252188407923
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4219118734474213550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3d1f638fb0b30d48805840a897545f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hover
-  outlineMaterial: {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
-  overridenSpriteHighlighter: {fileID: 0}
 --- !u!1 &6038147517888656399
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,7 +652,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -788,7 +743,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 150b51e68c4de1a459e02f2365788111, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
