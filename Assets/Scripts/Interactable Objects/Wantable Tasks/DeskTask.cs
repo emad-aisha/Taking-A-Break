@@ -10,10 +10,8 @@ public class DeskTask : MonoBehaviour {
 
     [SerializeField] float wipeTime = 1;
     float internalWipeTimer;
-
-    [SerializeField] float cleanMultiplier = 3;
-
     bool isDirty = false;
+
 
     void Start() {
         taskComponent = GetComponent<Task>();
