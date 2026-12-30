@@ -7251,14 +7251,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
-    - target: {fileID: 8204323845543252103, guid: 8f934ab41299f89488450495067c6620, type: 3}
-      propertyPath: stressMultiplier
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8204323845543252103, guid: 8f934ab41299f89488450495067c6620, type: 3}
-      propertyPath: defaultStressGain
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 9011426011683422876, guid: 8f934ab41299f89488450495067c6620, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7545,8 +7537,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tea Task
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 4155676510912653366, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 947185559093328582, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}

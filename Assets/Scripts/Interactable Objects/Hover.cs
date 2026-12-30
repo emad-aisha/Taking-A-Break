@@ -9,7 +9,7 @@ public class Hover : MonoBehaviour {
     Task taskComponent;
 
     void Start() {
-        if (greenOutline == null || redOutline == null) {
+        if (greenOutline == null && redOutline == null) {
             Debug.Log("Deleting Hover on " + gameObject);
             Destroy(this);
         }
@@ -21,26 +21,25 @@ public class Hover : MonoBehaviour {
 
     void OnMouseEnter() {
         if (taskComponent.GetStatus()) {
-            redOutline.SetActive(true);
-            greenOutline.SetActive(false);
+            if (redOutline) redOutline.SetActive(true);
+            if (greenOutline) greenOutline.SetActive(false);
         }
         else {
-            greenOutline.SetActive(true);
-            redOutline.SetActive(false);
+            if (greenOutline) greenOutline.SetActive(true);
+            if (redOutline) redOutline.SetActive(false);
         }
     }
 
     void OnMouseExit() {
-        greenOutline.SetActive(false);
-        redOutline.SetActive(false);
+        if (greenOutline) greenOutline.SetActive(false);
+        if (redOutline) redOutline.SetActive(false);
     }
 
 
     void UpdateOutline(bool done) {
-        if (redOutline.activeSelf || greenOutline.activeSelf) {
-            redOutline.SetActive(done);
-            greenOutline.SetActive(!done);
-        }
+        if (redOutline && redOutline.activeSelf) redOutline.SetActive(done);
+        if (greenOutline && greenOutline.activeSelf) greenOutline.SetActive(!done);
+
     }
 
     #region Try 1

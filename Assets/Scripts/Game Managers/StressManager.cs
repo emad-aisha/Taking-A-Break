@@ -5,7 +5,8 @@ public class StressManager : MonoBehaviour {
 
     [SerializeField] float maxStress = 100;
     [SerializeField] float defaultStressGain = 0.5f;
-    [SerializeField] float stressMultiplier = 0.5f; // half it to make it easier
+    [SerializeField] float stressMultiplier = 0.5f;
+    [SerializeField, Range(0, 0.1f)] float stressMultiplierGain = 0.5f;
     float totalStressMultiplier;
     float stressMeter = 0;
 
@@ -42,6 +43,8 @@ public class StressManager : MonoBehaviour {
         stressMeter = Mathf.Clamp(stressMeter, 0, maxStress);
 
         OnStressChanged?.Invoke(stressMeter / maxStress);
+
+        stressMultiplier += Time.deltaTime * stressMultiplierGain;
 
         if (stressMeter >= maxStress) OnLose?.Invoke();
     }
