@@ -1,12 +1,12 @@
 using UnityEngine;
 
-
 public class StressManager : MonoBehaviour {
     public static StressManager instance;
 
     [SerializeField] float maxStress = 100;
-    [SerializeField] float stressMultiplier = 0.5f;
-    float generalStressGain;
+    [SerializeField] float defaultStressGain = 0.5f;
+    [SerializeField] float stressMultiplier = 0.5f; // half it to make it easier
+    float totalStressMultiplier;
     float stressMeter = 0;
 
     bool stopTracking = false;
@@ -26,7 +26,6 @@ public class StressManager : MonoBehaviour {
         }
 
         OnLose += HandleLose;
-        generalStressGain = stressMultiplier;
     }
 
     void OnDisable() {
@@ -36,9 +35,12 @@ public class StressManager : MonoBehaviour {
 
     void Update() {
         if (stopTracking) return;
-        stressMultiplier = TaskManager.instance.GetUndoneTasks() + generalStressGain;
+        totalStressMultiplier = TaskManager.instance.GetUndoneTasks() + defaultStressGain;
+        totalStressMultiplier *= stressMultiplier;
 
-        stressMeter += Time.deltaTime * stressMultiplier;
+        stressMeter += Time.deltaTime * totalStressMultiplier;
+        stressMeter = Mathf.Clamp(stressMeter, 0, maxStress);
+
         OnStressChanged?.Invoke(stressMeter / maxStress);
 
         if (stressMeter >= maxStress) OnLose?.Invoke();
