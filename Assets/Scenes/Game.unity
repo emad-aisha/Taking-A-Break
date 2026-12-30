@@ -7251,6 +7251,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
+    - target: {fileID: 8204323845543252103, guid: 8f934ab41299f89488450495067c6620, type: 3}
+      propertyPath: stressMultiplier
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204323845543252103, guid: 8f934ab41299f89488450495067c6620, type: 3}
+      propertyPath: defaultStressGain
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 9011426011683422876, guid: 8f934ab41299f89488450495067c6620, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

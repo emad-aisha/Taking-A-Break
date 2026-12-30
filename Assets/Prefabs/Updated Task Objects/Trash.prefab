@@ -239,8 +239,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   visualObject: {fileID: 2882095764327462947}
-  trashSpawnTimer: 30
-  trashSpawnVarience: 10
+  trashSpawnTimer: 9
+  trashSpawnVarience: 6
 --- !u!61 &4044145218927279434
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -546,8 +546,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   visualObject: {fileID: 6038147517888656399}
-  trashSpawnTimer: 20
-  trashSpawnVarience: 7
+  trashSpawnTimer: 9
+  trashSpawnVarience: 2
 --- !u!61 &7011088201071157961
 BoxCollider2D:
   m_ObjectHideFlags: 0

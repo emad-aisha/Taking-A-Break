@@ -398,7 +398,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   minWantTimer: 10
-  maxWantTimer: 20
+  maxWantTimer: 15
   patienceTimer: 10
 --- !u!1 &8820981086352055400
 GameObject:

@@ -351,7 +351,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
   incompleteTaskVisualName: Outline Visual
-  waitTimer: 22
+  waitTimer: 20
 --- !u!1 &4239533783300720346
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,7 +464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
   incompleteTaskVisualName: Outline Visual
-  waitTimer: 24
+  waitTimer: 13
 --- !u!1 &5437936427241931997
 GameObject:
   m_ObjectHideFlags: 0
@@ -850,4 +850,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
   incompleteTaskVisualName: Outline Visual
-  waitTimer: 21
+  waitTimer: 15
