@@ -6,6 +6,11 @@ public class MainMenuManager : MonoBehaviour {
     [SerializeField] GameObject mainMenu;
     [SerializeField] GameObject settingsMenu;
     [SerializeField] GameObject quitButton;
+    [SerializeField] GameObject creditsMenu;
+
+    enum Menu {
+        Main, Settings, Credits
+    }
 
     void Start() {
         if (Application.platform == RuntimePlatform.WebGLPlayer) {
@@ -14,13 +19,27 @@ public class MainMenuManager : MonoBehaviour {
     }
 
     public void ReturnToMainMenu() {
-        mainMenu.SetActive(true);
-        settingsMenu.SetActive(false);
+        SetMenu(Menu.Main);
     }
 
     public void OpenSettings() {
+        SetMenu(Menu.Settings);
+    }
+
+    public void OpenCredits() {
+        SetMenu(Menu.Credits);
+    }
+
+    void SetMenu(Menu menuToSetActive) {
         mainMenu.SetActive(false);
-        settingsMenu.SetActive(true);
+        settingsMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+
+        switch (menuToSetActive) {
+            case Menu.Main: mainMenu.SetActive(true); break;
+            case Menu.Settings: settingsMenu.SetActive(true); break;
+            case Menu.Credits: creditsMenu.SetActive(true); break;
+        }
     }
 
 }
