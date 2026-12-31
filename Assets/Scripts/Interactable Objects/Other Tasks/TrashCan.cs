@@ -10,7 +10,9 @@ public class TrashCan : MonoBehaviour {
 
     void Awake() {
         taskComponent = GetComponent<Task>();
+    }
 
+    void Start() {
         if (trashObjects.Count == 0) {
             trashObjects.AddRange(FindObjectsByType<Trash>());
         }

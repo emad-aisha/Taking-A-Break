@@ -24,9 +24,18 @@ public class Task : MonoBehaviour {
     public delegate void StatusHandler(bool done);
     public event StatusHandler OnStatusChanged;
 
+    public delegate void CompleteHandler();
+    public event CompleteHandler OnComplete;
+
     void Start() {
         done = startDone;
         OnStatusChanged(startDone); // update events
+    }
+
+    void OnDisable() {
+        // TODO: see if this fucks anything up
+        OnComplete = null;
+        OnStatusChanged = null;
     }
 
     public void FailTask() {
@@ -41,13 +50,13 @@ public class Task : MonoBehaviour {
     }
     public void FinishTaskWithReward() {
         StressManager.instance.SubtractStress(stressToSubtract);
-        done = true;
+        SetDoneTrue();
         OnStatusChanged(done);
     }
     public void FinishTaskWithoutReward() {
         if (done == true) return; // if already true, then ignore
 
-        done = true;
+        SetDoneTrue();
         OnStatusChanged(done);
     }
 
@@ -57,5 +66,12 @@ public class Task : MonoBehaviour {
     public float GetBusyTime() => busyTimer;
 
     public float GetWeight() => weight;
+
+
+    void SetDoneTrue() {
+        //if (done == true) return;
+        done = true;
+        OnComplete?.Invoke();
+    }
 
 }
