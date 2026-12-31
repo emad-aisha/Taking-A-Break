@@ -8163,10 +8163,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tea Task
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 4155676510912653366, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}
-    m_RemovedGameObjects:
-    - {fileID: 947185559093328582, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0ae8e824c93b3a4fa49fecef4d713ac, type: 3}

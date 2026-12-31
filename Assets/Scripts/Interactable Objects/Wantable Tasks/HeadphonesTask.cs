@@ -5,6 +5,7 @@ using UnityEngine;
 public class Headphones : MonoBehaviour {
 
     [SerializeField] GameObject visual;
+    [SerializeField] GameObject finishedVisual;
     Task taskComponent;
 
     void Start() {
@@ -15,8 +16,8 @@ public class Headphones : MonoBehaviour {
 
     void OnMouseDown() { taskComponent.FinishTaskWithoutReward(); }
     void HandleStatusChanged(bool value) {
-        visual.SetActive(!value); //?
-        // TODO: maybe rework this visual to have the headphones near the bed?
+        visual.SetActive(!value);
+        finishedVisual.SetActive(value);
     }
 
 }
