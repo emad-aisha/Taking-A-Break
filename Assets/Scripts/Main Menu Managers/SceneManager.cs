@@ -5,9 +5,6 @@ using UnityEngine;
 [RequireComponent(typeof(IntroFade))]
 public class SceneManager : MonoBehaviour {
 
-    void Awake() {
-        DontDestroyOnLoad(gameObject);
-    }
 
     public void StartNewScene(string sceneToLoad) {
         StartCoroutine(StartGame(sceneToLoad));

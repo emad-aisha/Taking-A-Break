@@ -1,12 +1,16 @@
 using UnityEngine;
 
 public class SettingsData : MonoBehaviour {
+    public static SettingsData instace;
 
     [SerializeField] float musicVolume;
     [SerializeField] float sfxVolume;
     [SerializeField] bool toggleMilliseconds;
 
-    void Start() {
+    void Awake() {
+        if (instace == null) instace = this;
+        else Destroy(this);
+
         DontDestroyOnLoad(gameObject);
     }
 
@@ -24,7 +28,9 @@ public class SettingsData : MonoBehaviour {
     public void SetSFXVolume() { AudioSystemManager.instance.SetSFXVolume(sfxVolume); }
     public void ToggleMilliseconds(bool newToggle) { toggleMilliseconds = newToggle; }
 
-    // getter
+    // getters
+    public float GetMusicVolume() => musicVolume;
+    public float GetSFXVolume() => sfxVolume;
     public bool GetMillisecondsToggle() => toggleMilliseconds;
 
 }

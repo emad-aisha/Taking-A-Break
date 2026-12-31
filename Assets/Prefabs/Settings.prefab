@@ -46,4 +46,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsData
   musicVolume: 1
   sfxVolume: 1
-  toggleMilliseconds: 1
+  toggleMilliseconds: 0
