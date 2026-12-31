@@ -1,0 +1,53 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class IntroFade : MonoBehaviour {
+
+    [SerializeField] Image image;
+    [SerializeField] float wait;
+    [SerializeField] float fadeTime;
+    [SerializeField] float afterWait;
+    [SerializeField] bool fadeOut = true;
+    [SerializeField] bool doesDestroy = true;
+    [SerializeField] bool startCoroutineOnPlay = true;
+
+
+    void Start() {
+        if (startCoroutineOnPlay) StartCoroutine(FadeOut());
+    }
+
+    public void SetImage(Image newImage) {
+        image = newImage;
+    }
+
+    public IEnumerator FadeOut() {
+        if (fadeOut) image.color = GetColor(1);
+        else image.color = GetColor(0);
+
+        yield return new WaitForSecondsRealtime(wait);
+
+        float timeWaited = 0;
+        while (timeWaited <= fadeTime) {
+            Time.timeScale = 1; // just in case in case
+            yield return null;
+            timeWaited += Time.deltaTime;
+            if (fadeOut) image.color = GetColor(1 - (timeWaited / fadeTime)); // 1 -> 0
+            else image.color = GetColor(timeWaited / fadeTime); // 0 -> 1
+        }
+        yield return new WaitForSecondsRealtime(afterWait);
+        if (doesDestroy) Destroy(image);
+
+        Time.timeScale = 0;
+    }
+
+    Color GetColor(float alphaPercent) {
+        alphaPercent = Mathf.Clamp(alphaPercent, 0, 1);
+
+        Color finalColor = image.color;
+        finalColor.a = alphaPercent;
+        return finalColor;
+    }
+
+    public void SetRaycatTarget(bool value) { image.raycastTarget = value; }
+}

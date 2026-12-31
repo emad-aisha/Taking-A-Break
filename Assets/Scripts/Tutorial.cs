@@ -35,6 +35,7 @@ public class Tutorial : MonoBehaviour {
 
     public void SkipTutorial() {
         TimeManager.instance.StartTrackingTime();
+        GameManager.instance.isInTutorial = false;
         panel.SetActive(false);
     }
 

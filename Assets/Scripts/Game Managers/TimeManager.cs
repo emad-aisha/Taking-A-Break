@@ -9,7 +9,6 @@ public class TimeManager : MonoBehaviour {
 
     float trackedTime = 0;
     bool isTrackingTime = true;
-    float ogTimeScale;
 
     void Awake() {
         if (instance == null) { instance = this; }
@@ -17,8 +16,6 @@ public class TimeManager : MonoBehaviour {
             Debug.LogWarning("Duplicate Time Manager found on " + gameObject + ". Deleting Self");
             Destroy(this);
         }
-
-        ogTimeScale = Time.timeScale;
     }
 
     void Start() {
@@ -44,7 +41,7 @@ public class TimeManager : MonoBehaviour {
     // for pausing / losing
     public void StartTrackingTime() {
         StressManager.instance.StartTracking();
-        Time.timeScale = ogTimeScale;
+        Time.timeScale = 1;
         isTrackingTime = true;
     }
     public void StopTrackingTime() {

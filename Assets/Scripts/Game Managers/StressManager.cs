@@ -92,7 +92,7 @@ public class StressManager : MonoBehaviour {
     }
 
     void TrySetStressLevel(StressLevel stressLevel) {
-        if (currentStressLevel != stressLevel) OnStressLevelChanged(stressLevel);
+        if (currentStressLevel != stressLevel) OnStressLevelChanged?.Invoke(stressLevel);
         currentStressLevel = stressLevel;
     }
 

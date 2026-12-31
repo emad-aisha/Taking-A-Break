@@ -1,6 +1,8 @@
+using System.Collections;
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(IntroFade))]
 public class SceneManager : MonoBehaviour {
 
     void Awake() {
@@ -8,12 +10,28 @@ public class SceneManager : MonoBehaviour {
     }
 
     public void StartNewScene(string sceneToLoad) {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
+        StartCoroutine(StartGame(sceneToLoad));
     }
 
     public void QuitGame() {
-        Debug.Log("Quit");
+        StartCoroutine(QuitGameCoroutine());
+    }
+
+    IEnumerator StartGame(string sceneToLoad) {
+        GetComponent<IntroFade>().SetRaycatTarget(true);
+        yield return StartCoroutine(GetComponent<IntroFade>().FadeOut());
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
+    }
+
+    IEnumerator QuitGameCoroutine() {
+        GetComponent<IntroFade>().SetRaycatTarget(true);
+        yield return StartCoroutine(GetComponent<IntroFade>().FadeOut());
+
+#if UNITY_EDITOR
+        EditorApplication.ExitPlaymode();
+#else
         Application.Quit();
+#endif
     }
 
 }

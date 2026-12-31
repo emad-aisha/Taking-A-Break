@@ -12,6 +12,10 @@ public class GameManager : MonoBehaviour {
 
     InputAction pauseAction;
     bool isPaused = false;
+    public bool isInTutorial = true;
+
+    delegate void PauseHandler(bool isPaused);
+    event PauseHandler OnPause;
 
     void Awake() {
         if (!instance) instance = this;
@@ -19,6 +23,12 @@ public class GameManager : MonoBehaviour {
             Debug.LogWarning("Found Duplicate GameManager. Deleting Self");
             Destroy(this);
         }
+
+        OnPause += Pause;
+    }
+
+    void OnDisable() {
+        OnPause = null;
     }
 
     void Start() {
@@ -33,8 +43,6 @@ public class GameManager : MonoBehaviour {
         pauseAction = InputActionManager.instance.GetAction("Pause");
         pauseAction.performed += TogglePauseMenu;
 
-        StressManager.instance.OnLose += HandleLose;
-
         SetSettings();
     }
 
@@ -45,21 +53,17 @@ public class GameManager : MonoBehaviour {
     }
 
     void TogglePauseMenu(InputAction.CallbackContext context) {
-        if (IgnorePause()) return;
+        if (isInTutorial) return;
 
         isPaused = !isPaused;
-        Pause();
+        OnPause?.Invoke(isPaused);
     }
 
-    void Pause() {
+    void Pause(bool isPaused) {
         pauseMenu.SetActive(isPaused); // oops :sob:
 
         if (isPaused) { TimeManager.instance.StopTrackingTime(); }
         else { TimeManager.instance.StartTrackingTime(); }
-    }
-
-    bool IgnorePause() {
-        return tutorialMenu.activeSelf;
     }
 
     public bool GetMillisecondsToggle() => settings.GetMillisecondsToggle();
@@ -75,8 +79,8 @@ public class GameManager : MonoBehaviour {
     public void SetSFXVolume(float newVolume) { settings.SetSFXVolume(newVolume); }
     public void ToggleMilliseconds(bool newToggle) { settings.ToggleMilliseconds(newToggle); }
 
+
     // had to rewire waitforseconds cuz pasuing SOMEHOW doesnt work with them :cry:
-    bool lost = false;
     public IEnumerator WaitForPausedSeconds(float secondsToWait) {
         float totalTimeWaited = 0;
         while (totalTimeWaited < secondsToWait) {
@@ -84,10 +88,6 @@ public class GameManager : MonoBehaviour {
             //if (lost) break; // TODO: see if this broke anything later
             yield return null; // wait a frams ig idk
         }
-    }
-
-    void HandleLose() {
-        lost = true;
     }
 
 }
