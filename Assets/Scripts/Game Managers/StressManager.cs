@@ -1,5 +1,13 @@
 using UnityEngine;
 
+public enum StressLevel {
+    Low,
+    Medium,
+    MediumHigh,
+    High,
+    Max
+}
+
 public class StressManager : MonoBehaviour {
     public static StressManager instance;
 
@@ -10,6 +18,13 @@ public class StressManager : MonoBehaviour {
     float totalStressMultiplier;
     float stressMeter = 0;
 
+    [Header("Stress Levels")]
+    [SerializeField, Range(0, 1)] float lowStress;
+    [SerializeField, Range(0, 1)] float mediumStress;
+    [SerializeField, Range(0, 1)] float mediumhighStress;
+    [SerializeField, Range(0, 1)] float highStress;
+    StressLevel currentStressLevel = StressLevel.Low;
+
     bool stopTracking = false;
 
 
@@ -18,6 +33,9 @@ public class StressManager : MonoBehaviour {
 
     public delegate void LoseHandler();
     public event LoseHandler OnLose;
+
+    public delegate void StressLevelHandler(StressLevel stressLevel);
+    public event StressLevelHandler OnStressLevelChanged;
 
     void Awake() {
         if (instance == null) { instance = this; }
@@ -32,6 +50,7 @@ public class StressManager : MonoBehaviour {
     void OnDisable() {
         OnStressChanged = null;
         OnLose = null;
+        OnStressLevelChanged = null;
     }
 
     void Update() {
@@ -46,6 +65,7 @@ public class StressManager : MonoBehaviour {
 
         stressMultiplier += Time.deltaTime * stressMultiplierGain;
 
+        CheckStressLevel();
         if (stressMeter >= maxStress) OnLose?.Invoke();
     }
 
@@ -60,6 +80,21 @@ public class StressManager : MonoBehaviour {
 
     public void StopTracking() { stopTracking = true; }
     public void StartTracking() { stopTracking = false; }
+
+    void CheckStressLevel() {
+        float stressPercent = stressMeter / maxStress;
+
+        if (stressPercent >= maxStress) { TrySetStressLevel(StressLevel.Max); }
+        else if (stressPercent >= highStress) { TrySetStressLevel(StressLevel.High); }
+        else if (stressPercent >= mediumhighStress) { TrySetStressLevel(StressLevel.MediumHigh); }
+        else if (stressPercent >= mediumStress) { TrySetStressLevel(StressLevel.Medium); }
+        else if (stressPercent >= lowStress) { TrySetStressLevel(StressLevel.Low); }
+    }
+
+    void TrySetStressLevel(StressLevel stressLevel) {
+        if (currentStressLevel != stressLevel) OnStressLevelChanged(stressLevel);
+        currentStressLevel = stressLevel;
+    }
 
 
     void HandleLose() {
