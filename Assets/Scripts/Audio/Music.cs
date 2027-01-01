@@ -27,12 +27,9 @@ public class Music : MonoBehaviour {
 
         for (int i = audioSystems.Count - 1; i >= 0; i--) {
             if (i <= (int)stressLevel) PlayAudioSystem(i);
-            else PauseAudioSystem(i);
+            else PauseWithFadeAudioSystem(i);
         }
 
-        for (int i = (int)stressLevel; i >= 0; i--) {
-            PlayAudioSystem((MusicIndex)i);
-        }
     }
 
     void HandleLose() {
@@ -59,9 +56,9 @@ public class Music : MonoBehaviour {
     AudioSystem GetAudioSystem(int index) => audioSystems[index];
 
     void PlayAudioSystem(MusicIndex index) => GetAudioSystem(index).FadeVolume(originalVolume);
-    void PlayAudioSystem(int index) => GetAudioSystem(index).FadeVolume(originalVolume);
+    void PlayAudioSystem(int index) => GetAudioSystem(index).FadeVolume(originalVolume, 0.2f);
 
     void PauseAudioSystem(int index) => GetAudioSystem(index).SetVolume(0);
-    void PauseWithFadeAudioSystem(int index) => GetAudioSystem(index).FadeVolume(0, 1);
+    void PauseWithFadeAudioSystem(int index) => GetAudioSystem(index).FadeVolume(0, 0.3f);
 
 }

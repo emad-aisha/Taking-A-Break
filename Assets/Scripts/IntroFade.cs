@@ -12,9 +12,10 @@ public class IntroFade : MonoBehaviour {
     [SerializeField] bool doesDestroy = true;
     [SerializeField] bool startCoroutineOnPlay = true;
 
-
+    float originalTimeScale;
     void Start() {
         if (startCoroutineOnPlay) StartCoroutine(FadeOut());
+        originalTimeScale = Time.timeScale;
     }
 
     public void SetImage(Image newImage) {
@@ -38,7 +39,7 @@ public class IntroFade : MonoBehaviour {
         yield return new WaitForSecondsRealtime(afterWait);
         if (doesDestroy) Destroy(image);
 
-        Time.timeScale = 0;
+        Time.timeScale = originalTimeScale;
     }
 
     Color GetColor(float alphaPercent) {

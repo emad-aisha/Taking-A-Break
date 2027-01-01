@@ -2136,6 +2136,18 @@ MonoBehaviour:
           m_StringArgument: Game
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2028846891}
+        m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+        m_MethodName: FadeOutVolume
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0.3
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1362030128
 GameObject:
   m_ObjectHideFlags: 0
@@ -3365,6 +3377,7 @@ GameObject:
   - component: {fileID: 2028846893}
   - component: {fileID: 2028846892}
   - component: {fileID: 2028846891}
+  - component: {fileID: 2028846894}
   m_Layer: 0
   m_Name: Music
   m_TagString: Untagged
@@ -3384,7 +3397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0.8
+  volume: 0
   audioClips:
   - {fileID: 8300000, guid: 8581a5656ca269242a86dddc7496a188, type: 3}
   groupType: 1
@@ -3504,6 +3517,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2028846894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028846890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81667fe629535914ab12d719e2378aa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuMusic
 --- !u!1 &2038231672
 GameObject:
   m_ObjectHideFlags: 0
