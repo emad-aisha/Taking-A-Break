@@ -24,7 +24,6 @@ public class Music : MonoBehaviour {
 
         // to play multiple layers
         PlayAudioSystem(MusicIndex.Drums);
-        Debug.Log(stressLevel);
 
         for (int i = audioSystems.Count - 1; i >= 0; i--) {
             if (i <= (int)stressLevel + 1) PlayAudioSystem(i);

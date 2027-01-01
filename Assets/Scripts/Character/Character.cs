@@ -40,6 +40,7 @@ public class Character : MonoBehaviour {
         clipTime = subjectAnimator.runtimeAnimatorController.animationClips[1].length - 0.05f;
         StartCoroutine(WantTask());
 
+        StressManager.instance.OnLose += HandleLose;
         CameraController.OnMeetCharacter += HandleMeetCharacter;
     }
 
@@ -123,6 +124,10 @@ public class Character : MonoBehaviour {
         animator.SetTrigger(LoseSequenceHash);
         yield return new WaitForSecondsRealtime(2.5f);
         OnFinishLose?.Invoke();
+    }
+
+    void HandleLose() {
+        OnFeelingChanged?.Invoke(CharacterFeeling.Fail);
     }
 
 }
