@@ -18,7 +18,7 @@ public class Character : MonoBehaviour {
     Dictionary<TaskType, Task> tasksToWant;
     [SerializeField] float minWantTimer;
     [SerializeField] float maxWantTimer;
-    [SerializeField] float patienceTimer = 10; // TODO: think about decreasing this over time?
+    [SerializeField] float patienceTimer = 10;
 
     public delegate void FinishLoseHandler();
     public static event FinishLoseHandler OnFinishLose;

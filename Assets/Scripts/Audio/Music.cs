@@ -51,7 +51,7 @@ public class Music : MonoBehaviour {
         }
     }
 
-    // TODO: this audio stuff need to fade
+
     AudioSystem GetAudioSystem(MusicIndex index) => audioSystems[(int)index];
     AudioSystem GetAudioSystem(int index) => audioSystems[index];
 

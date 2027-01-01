@@ -90,7 +90,6 @@ public class GameManager : MonoBehaviour {
         float totalTimeWaited = 0;
         while (totalTimeWaited < secondsToWait) {
             if (!isPaused) totalTimeWaited += Time.deltaTime;
-            //if (lost) break; // TODO: see if this broke anything later
             yield return null; // wait a frams ig idk
         }
     }

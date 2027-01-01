@@ -11,7 +11,6 @@ public class ClickableTask : MonoBehaviour {
     bool needsInteraction = false;
 
 
-    // TODO: refactor tasks things to be astract and stuff to not repeat these lines
     Task taskComponent;
     void Start() {
         visual = transform.Find(incompleteTaskVisualName).gameObject;
