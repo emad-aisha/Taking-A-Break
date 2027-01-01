@@ -3,7 +3,6 @@ using UnityEngine;
 public enum StressLevel {
     Low,
     Medium,
-    MediumHigh,
     High,
     Max
 }
@@ -21,7 +20,6 @@ public class StressManager : MonoBehaviour {
     [Header("Stress Levels")]
     [SerializeField, Range(0, 1)] float lowStress;
     [SerializeField, Range(0, 1)] float mediumStress;
-    [SerializeField, Range(0, 1)] float mediumhighStress;
     [SerializeField, Range(0, 1)] float highStress;
     StressLevel currentStressLevel = StressLevel.Low;
 
@@ -86,7 +84,6 @@ public class StressManager : MonoBehaviour {
 
         if (stressPercent >= maxStress) { TrySetStressLevel(StressLevel.Max); }
         else if (stressPercent >= highStress) { TrySetStressLevel(StressLevel.High); }
-        else if (stressPercent >= mediumhighStress) { TrySetStressLevel(StressLevel.MediumHigh); }
         else if (stressPercent >= mediumStress) { TrySetStressLevel(StressLevel.Medium); }
         else if (stressPercent >= lowStress) { TrySetStressLevel(StressLevel.Low); }
     }

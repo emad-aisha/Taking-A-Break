@@ -88,7 +88,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: lowStress
-      value: 0.1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: maxStress
@@ -96,7 +96,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: highStress
-      value: 0.8
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: mediumStress
@@ -104,11 +104,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: mediumhighStress
-      value: 0.5
+      value: 0.301
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: stressMultiplier
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8143344069064080875, guid: 78368f683f7ce31489ed126423db03e6, type: 3}
       propertyPath: defaultStressGain
