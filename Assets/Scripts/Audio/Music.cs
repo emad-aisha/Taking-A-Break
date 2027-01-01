@@ -14,7 +14,6 @@ public class Music : MonoBehaviour {
     }
 
     void Start() {
-        PlayAllLayers();
         PauseAllLayers();
         HandleStressLevelChanged(StressLevel.Low);
         StressManager.instance.OnStressLevelChanged += HandleStressLevelChanged;
@@ -24,7 +23,6 @@ public class Music : MonoBehaviour {
     void HandleStressLevelChanged(StressLevel stressLevel) {
 
         // to play multiple layers
-        Debug.Log("Playing " + stressLevel);
         PlayAudioSystem(MusicIndex.Drums);
 
         for (int i = audioSystems.Count - 1; i >= 0; i--) {
@@ -50,16 +48,9 @@ public class Music : MonoBehaviour {
         }
     }
 
-
     void PauseAllLayers() {
         for (int i = 0; i < audioSystems.Count; i++) {
             PauseAudioSystem(i);
-        }
-    }
-
-    void PlayAllLayers() {
-        for (int i = 0; i < audioSystems.Count; i++) {
-            GetAudioSystem(i).Play();
         }
     }
 
@@ -70,7 +61,7 @@ public class Music : MonoBehaviour {
     void PlayAudioSystem(MusicIndex index) => GetAudioSystem(index).FadeVolume(originalVolume);
     void PlayAudioSystem(int index) => GetAudioSystem(index).FadeVolume(originalVolume);
 
-    void PauseAudioSystem(int index) => GetAudioSystem(index).FadeVolume(0);
+    void PauseAudioSystem(int index) => GetAudioSystem(index).SetVolume(0);
     void PauseWithFadeAudioSystem(int index) => GetAudioSystem(index).FadeVolume(0, 1);
 
 }

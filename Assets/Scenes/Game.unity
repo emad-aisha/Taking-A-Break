@@ -444,7 +444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0
+  volume: 0.8
   audioClips:
   - {fileID: 8300000, guid: 80c69d1c45b508b4caf7893172e165ad, type: 3}
   groupType: 1
@@ -1856,7 +1856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0
+  volume: 0.8
   audioClips:
   - {fileID: 8300000, guid: 532de486e2be78d40abb00aae0cab549, type: 3}
   groupType: 1
@@ -2777,7 +2777,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0
+  volume: 0.8
   audioClips:
   - {fileID: 8300000, guid: 8581a5656ca269242a86dddc7496a188, type: 3}
   groupType: 1
@@ -4743,7 +4743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0
+  volume: 0.8
   audioClips:
   - {fileID: 8300000, guid: 7ed8a436d5bfca5428cd3eb9853a0f9b, type: 3}
   groupType: 1
@@ -5137,7 +5137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0
+  volume: 0.8
   audioClips:
   - {fileID: 8300000, guid: b67e9ecd11a384743953cf979b959b90, type: 3}
   groupType: 1
