@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 216941932}
   - component: {fileID: 216941931}
   - component: {fileID: 216941930}
+  - component: {fileID: 216941933}
   m_Layer: 5
   m_Name: Credits Button
   m_TagString: Untagged
@@ -268,6 +269,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 216941928}
   m_CullTransparentMesh: 1
+--- !u!114 &216941933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216941928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 429512749}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &385385965
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,7 +397,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1066498965}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.79999995
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -394,6 +440,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 385385965}
   m_CullTransparentMesh: 1
+--- !u!114 &429512749 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1430509734108238451, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+  m_PrefabInstance: {fileID: 7230907518541981922}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
 --- !u!1 &458423228
 GameObject:
   m_ObjectHideFlags: 0
@@ -1253,6 +1310,7 @@ GameObject:
   - component: {fileID: 1021098140}
   - component: {fileID: 1021098139}
   - component: {fileID: 1021098141}
+  - component: {fileID: 1021098142}
   m_Layer: 5
   m_Name: Settings Button
   m_TagString: Untagged
@@ -1374,6 +1432,51 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1021098142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021098137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 429512749}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1066498964
 GameObject:
   m_ObjectHideFlags: 0
@@ -1406,7 +1509,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1617833724}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.20000005}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -1531,8 +1634,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 261.49997, y: -15}
-  m_SizeDelta: {x: 522.99994, y: 30}
+  m_AnchoredPosition: {x: 261.5, y: -15}
+  m_SizeDelta: {x: 523, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1113782177
 MonoBehaviour:
@@ -1554,7 +1657,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Art, Music, Code - UnluckyStar
+  m_text: Art, Music, SFX, Code - UnluckyStar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 01762413af27a374d82efabf7747910e, type: 2}
   m_sharedMaterial: {fileID: -2930058331063294268, guid: 01762413af27a374d82efabf7747910e, type: 2}
@@ -1732,6 +1835,7 @@ GameObject:
   - component: {fileID: 1217111024}
   - component: {fileID: 1217111023}
   - component: {fileID: 1217111022}
+  - component: {fileID: 1217111025}
   m_Layer: 5
   m_Name: Return to Main Menu Button
   m_TagString: Untagged
@@ -1853,6 +1957,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1217111020}
   m_CullTransparentMesh: 1
+--- !u!114 &1217111025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217111020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 429512749}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1238878342
 GameObject:
   m_ObjectHideFlags: 0
@@ -1917,7 +2066,7 @@ MonoBehaviour:
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 385385967}
   m_HorizontalScrollbarVisibility: 2
-  m_VerticalScrollbarVisibility: 2
+  m_VerticalScrollbarVisibility: 1
   m_HorizontalScrollbarSpacing: -3
   m_VerticalScrollbarSpacing: -3
   m_OnValueChanged:
@@ -1966,7 +2115,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2500913356108310190, guid: 830ac22e7317a944580dca802410a84e, type: 3}
   m_PrefabInstance: {fileID: 5083620974064828922}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1491333662}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
@@ -2015,6 +2164,7 @@ GameObject:
   - component: {fileID: 1315470953}
   - component: {fileID: 1315470952}
   - component: {fileID: 1315470954}
+  - component: {fileID: 1315470955}
   m_Layer: 5
   m_Name: Start Game
   m_TagString: Untagged
@@ -2148,6 +2298,101 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1315470955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315470950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 429512749}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!1 &1322663702 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7020775840845584371, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+  m_PrefabInstance: {fileID: 5083620974064828922}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1322663707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322663702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 429512749}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1362030128
 GameObject:
   m_ObjectHideFlags: 0
@@ -2880,6 +3125,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482794640}
   m_CullTransparentMesh: 1
+--- !u!1 &1491333662 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3004084555813407497, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+  m_PrefabInstance: {fileID: 5083620974064828922}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1491333664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1491333662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &1603316714 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6148078380130241170, guid: 830ac22e7317a944580dca802410a84e, type: 3}
@@ -2939,6 +3218,7 @@ GameObject:
   - component: {fileID: 1746381670}
   - component: {fileID: 1746381669}
   - component: {fileID: 1746381671}
+  - component: {fileID: 1746381672}
   m_Layer: 5
   m_Name: Quit Button
   m_TagString: Untagged
@@ -3060,6 +3340,51 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1746381672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746381667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 429512749}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2037033598}
+          m_TargetAssemblyTypeName: AudioSystem, aisha.generic_systems.runtime
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1822861147
 GameObject:
   m_ObjectHideFlags: 0
@@ -3096,7 +3421,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
+  m_SizeDelta: {x: 0, y: 236.31}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1822861149
 MonoBehaviour:
@@ -3158,8 +3483,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 261.49997, y: -45}
-  m_SizeDelta: {x: 522.99994, y: 30}
+  m_AnchoredPosition: {x: 261.5, y: -45}
+  m_SizeDelta: {x: 523, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1847613926
 MonoBehaviour:
@@ -3529,6 +3854,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81667fe629535914ab12d719e2378aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuMusic
+--- !u!114 &2037033598 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4152187526031146356, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+  m_PrefabInstance: {fileID: 1390108173621078780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
 --- !u!1 &2038231672
 GameObject:
   m_ObjectHideFlags: 0
@@ -3624,6 +3960,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2038231672}
   m_CullTransparentMesh: 1
+--- !u!1001 &1390108173621078780
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1470763462677930280, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7969983816140172107, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
+      propertyPath: m_Name
+      value: Click SFX
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4bb45a1a98ef0fd41ae2b8a0437fe2d1, type: 3}
 --- !u!1001 &3265665274942471936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4077,7 +4470,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3004084555813407497, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1491333664}
+    - targetCorrespondingSourceObject: {fileID: 7020775840845584371, guid: 830ac22e7317a944580dca802410a84e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1322663707}
   m_SourcePrefab: {fileID: 100100000, guid: 830ac22e7317a944580dca802410a84e, type: 3}
 --- !u!1001 &7102924842032067256
 PrefabInstance:
@@ -4155,6 +4554,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 751fd666149f2b14abe1495f9063f6f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsData
+--- !u!1001 &7230907518541981922
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685452403019224977, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933835821489983758, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
+      propertyPath: m_Name
+      value: Hover SFX
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 84e5e4c04e5a92048baee8516bc94325, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4173,3 +4629,5 @@ SceneRoots:
   - {fileID: 5083620974064828922}
   - {fileID: 2017473670}
   - {fileID: 2028846893}
+  - {fileID: 1390108173621078780}
+  - {fileID: 7230907518541981922}
