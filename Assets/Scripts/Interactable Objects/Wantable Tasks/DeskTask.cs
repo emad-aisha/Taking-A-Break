@@ -27,6 +27,7 @@ public class DeskTask : MonoBehaviour {
     // cleaning
     void OnMouseDrag() {
         if (!isDirty) { return; }
+        if (!taskComponent.enabled) return;
 
         internalWipeTimer += Time.deltaTime;
         visualRenderer.color = GettingCleanColor();
@@ -40,6 +41,7 @@ public class DeskTask : MonoBehaviour {
     }
 
     void UpdateStatus() {
+        if (!taskComponent.enabled) return;
         if (!isDirty) taskComponent.FinishTaskWithReward();
         else taskComponent.StartTask();
     }

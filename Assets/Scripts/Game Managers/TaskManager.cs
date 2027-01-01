@@ -28,6 +28,10 @@ public class TaskManager : MonoBehaviour {
         }
     }
 
+    void Start() {
+        StressManager.instance.OnLose += HandleLose;
+    }
+
     void HandleTaskStatusChange(bool done) {
         int recountedDoneTasks = 0;
         weightedTasks = 0;
@@ -49,4 +53,9 @@ public class TaskManager : MonoBehaviour {
 
     public int GetCompletedTasks() => completedTasks;
 
+    void HandleLose() {
+        for (int i = 0; i < tasks.Count; i++) {
+            tasks[i].enabled = false;
+        }
+    }
 }

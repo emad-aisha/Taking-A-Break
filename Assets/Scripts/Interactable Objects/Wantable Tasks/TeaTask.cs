@@ -16,7 +16,7 @@ public class TeaTask : MonoBehaviour {
         taskComponent.OnStatusChanged += UpdateOutline;
     }
 
-    void OnMouseDown() { taskComponent.FinishTaskWithoutReward(); }
+    void OnMouseDown() { if (taskComponent.enabled) taskComponent.FinishTaskWithoutReward(); }
 
     void HandleStatusChange(bool value) { visual.SetActive(value); }
 

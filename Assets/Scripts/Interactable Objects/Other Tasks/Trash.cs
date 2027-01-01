@@ -21,7 +21,10 @@ public class Trash : MonoBehaviour {
         originalPosition = transform.position;
     }
 
-    void OnDisable() { OnActivityChanged = null; }
+    void OnDisable() {
+        OnActivityChanged = null;
+        transform.position = originalPosition;
+    }
 
     public bool GetActive() => isActive;
 
@@ -29,6 +32,7 @@ public class Trash : MonoBehaviour {
 
     void OnMouseDrag() {
         if (!isActive) return;
+        if (!enabled) return;
         Vector2 screenPosition = Camera.main.ScreenToWorldPoint(InputActionManager.instance.GetAction("Mouse Position").ReadValue<Vector2>());
         transform.position = screenPosition;
     }

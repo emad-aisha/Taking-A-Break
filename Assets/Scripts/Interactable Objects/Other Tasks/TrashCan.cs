@@ -19,12 +19,20 @@ public class TrashCan : MonoBehaviour {
         for (int i = 0; i < trashObjects.Count; i++) {
             trashObjects[i].OnActivityChanged += CheckTrashActivity;
         }
+
+        StressManager.instance.OnLose += HandleLose;
     }
 
 
     void CheckTrashActivity(bool value) {
         if (!value) taskComponent.FinishTaskWithReward(); // reward for each trash thrown out
         else taskComponent.StartTask();
+    }
+
+    void HandleLose() {
+        foreach (Trash trash in trashObjects) {
+            trash.enabled = false;
+        }
     }
 
 }

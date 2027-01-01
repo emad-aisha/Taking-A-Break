@@ -14,7 +14,7 @@ public class Headphones : MonoBehaviour {
     }
 
 
-    void OnMouseDown() { taskComponent.FinishTaskWithoutReward(); }
+    void OnMouseDown() { if (taskComponent.enabled) taskComponent.FinishTaskWithoutReward(); }
     void HandleStatusChanged(bool value) {
         visual.SetActive(!value);
         finishedVisual.SetActive(value);

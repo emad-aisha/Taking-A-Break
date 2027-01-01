@@ -37,6 +37,7 @@ public class ClickableTask : MonoBehaviour {
     }
 
     void SetNeedsInteraction(bool value) {
+        if (!taskComponent.enabled) return;
         needsInteraction = value;
         if (value) taskComponent.StartTask();
         else taskComponent.FinishTaskWithReward();
