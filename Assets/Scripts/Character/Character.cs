@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.Serialization.Formatters;
 using UnityEngine;
 
 public class Character : MonoBehaviour {
@@ -51,7 +50,8 @@ public class Character : MonoBehaviour {
         animator.SetBool(WantingHash, true);
         thoughtAnimator.SetBool(WantingHash, true);
 
-        yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(patienceTimer));
+        if (wantedTask.GetStatus()) yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(1));
+        else yield return StartCoroutine(WaitAndCheckTask(wantedTask));
 
         if (wantedTask.GetStatus()) {
             wantedTask.FinishTaskWithReward();
@@ -79,6 +79,23 @@ public class Character : MonoBehaviour {
         subjectAnimator.SetInteger(WantedSubjectHash, randomIndex);
         return tasksToWant[(TaskType)randomIndex].GetComponent<Task>();
     }
+
+    IEnumerator WaitAndCheckTask(Task wantedTask) {
+        float waitedTime = 0;
+        bool breakOutOfLoop = false;
+
+        while (waitedTime <= patienceTimer && !breakOutOfLoop) {
+            yield return null;
+            if (!GameManager.instance.GetIsPaused()) waitedTime += Time.deltaTime;
+
+            breakOutOfLoop = wantedTask.GetStatus();
+        }
+
+        if (breakOutOfLoop) {
+            yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(0.5f));
+        }
+    }
+
 
     IEnumerator WaitToHideThoughtBubble() {
         yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(clipTime));

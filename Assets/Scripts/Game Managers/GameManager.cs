@@ -79,6 +79,7 @@ public class GameManager : MonoBehaviour {
     public void SetSFXVolume(float newVolume) { settings.SetSFXVolume(newVolume); }
     public void ToggleMilliseconds(bool newToggle) { settings.ToggleMilliseconds(newToggle); }
 
+    public bool GetIsPaused() => isPaused;
 
     // had to rewire waitforseconds cuz pasuing SOMEHOW doesnt work with them :cry:
     public IEnumerator WaitForPausedSeconds(float secondsToWait) {
