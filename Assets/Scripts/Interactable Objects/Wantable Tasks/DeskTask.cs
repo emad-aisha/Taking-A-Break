@@ -42,6 +42,8 @@ public class DeskTask : MonoBehaviour {
 
     void UpdateStatus() {
         if (!taskComponent.enabled) return;
+        visualRenderer.color = GettingCleanColor();
+
         if (!isDirty) taskComponent.FinishTaskWithReward();
         else taskComponent.StartTask();
     }

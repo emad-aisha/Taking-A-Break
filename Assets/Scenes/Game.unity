@@ -444,7 +444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0.8
+  volume: 0.6
   audioClips:
   - {fileID: 8300000, guid: 80c69d1c45b508b4caf7893172e165ad, type: 3}
   groupType: 1
@@ -903,6 +903,142 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 220664780}
   m_CullTransparentMesh: 1
+--- !u!1 &229789348 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8081123662428787749, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
+  m_PrefabInstance: {fileID: 4239682990003122079}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &229789349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229789348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 018ea57b21d159d409e1e54ecbf9e7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterSFX
+--- !u!114 &229789350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229789348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
+  volume: 1
+  audioClips:
+  - {fileID: 8300000, guid: fa57653808c261540b7027809995bcd7, type: 3}
+  - {fileID: 8300000, guid: 3ab39f618afc1f04693836425914ad37, type: 3}
+  - {fileID: 8300000, guid: 0441cde295b2e774d916017656f8a0eb, type: 3}
+  groupType: 0
+  isLooping: 0
+  doesPlayOnAwake: 0
+  minPitch: 0.95
+  maxPitch: 1.05
+--- !u!82 &229789351
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229789348}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &236892167
 GameObject:
   m_ObjectHideFlags: 0
@@ -1282,7 +1418,7 @@ MonoBehaviour:
   - {fileID: 927698583}
   - {fileID: 74179073}
   - {fileID: 561095309}
-  originalVolume: 0.8
+  originalVolume: 0.6
 --- !u!4 &406288851
 Transform:
   m_ObjectHideFlags: 0
@@ -1880,7 +2016,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0.8
+  volume: 0.6
   audioClips:
   - {fileID: 8300000, guid: 532de486e2be78d40abb00aae0cab549, type: 3}
   groupType: 1
@@ -2801,7 +2937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0.8
+  volume: 0.6
   audioClips:
   - {fileID: 8300000, guid: 8581a5656ca269242a86dddc7496a188, type: 3}
   groupType: 1
@@ -4767,7 +4903,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0.8
+  volume: 0.6
   audioClips:
   - {fileID: 8300000, guid: 7ed8a436d5bfca5428cd3eb9853a0f9b, type: 3}
   groupType: 1
@@ -5161,7 +5297,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876bcf7c66a9f3f46ba7624b5888bddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: aisha.generic_systems.runtime::AudioSystem
-  volume: 0.8
+  volume: 0.6
   audioClips:
   - {fileID: 8300000, guid: b67e9ecd11a384743953cf979b959b90, type: 3}
   groupType: 1
@@ -8840,7 +8976,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8081123662428787749, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 229789351}
+    - targetCorrespondingSourceObject: {fileID: 8081123662428787749, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 229789350}
+    - targetCorrespondingSourceObject: {fileID: 8081123662428787749, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 229789349}
   m_SourcePrefab: {fileID: 100100000, guid: 0b21b97e0fe8a864b804444d640f5945, type: 3}
 --- !u!1001 &4270018175456690357
 PrefabInstance:

@@ -23,6 +23,9 @@ public class Character : MonoBehaviour {
     public delegate void FinishLoseHandler();
     public static event FinishLoseHandler OnFinishLose;
 
+    public delegate void FeelingHandler(CharacterFeeling feeling);
+    public static event FeelingHandler OnFeelingChanged;
+
     float clipTime = 0;
 
     void Start() {
@@ -42,6 +45,7 @@ public class Character : MonoBehaviour {
 
     void OnDisable() {
         OnFinishLose = null;
+        OnFeelingChanged = null;
     }
 
     IEnumerator WantTask() {
@@ -49,18 +53,21 @@ public class Character : MonoBehaviour {
         Task wantedTask = PickATask();
         animator.SetBool(WantingHash, true);
         thoughtAnimator.SetBool(WantingHash, true);
+        OnFeelingChanged?.Invoke(CharacterFeeling.Want);
 
-        if (wantedTask.GetStatus()) yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(1));
+        if (wantedTask.GetStatus()) yield return StartCoroutine(GameManager.instance.WaitForPausedSeconds(1.5f));
         else yield return StartCoroutine(WaitAndCheckTask(wantedTask));
 
         if (wantedTask.GetStatus()) {
             wantedTask.FinishTaskWithReward();
             wantedTask.StartTask();
             subjectAnimator.SetBool(HappyHash, true);
+            OnFeelingChanged?.Invoke(CharacterFeeling.Happy);
         }
         else {
             wantedTask.FailTask();
             subjectAnimator.SetBool(HappyHash, false);
+            OnFeelingChanged?.Invoke(CharacterFeeling.Fail);
         }
 
         subjectAnimator.SetTrigger(CompleteTaskHash);
