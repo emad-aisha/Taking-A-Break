@@ -8,7 +8,9 @@ public enum TaskType {
     [InspectorName(null)] Count = 3
 }
 
+[RequireComponent(typeof(AudioSystem))]
 public class Task : MonoBehaviour {
+    AudioSystem audioSystem;
     bool done = true;
 
     [Header("Stress Values")]
@@ -28,12 +30,12 @@ public class Task : MonoBehaviour {
     public event CompleteHandler OnComplete;
 
     void Start() {
+        audioSystem = GetComponent<AudioSystem>();
         done = startDone;
         OnStatusChanged(startDone); // update events
     }
 
     void OnDisable() {
-        // TODO: see if this fucks anything up
         OnComplete = null;
         OnStatusChanged = null;
     }
@@ -70,6 +72,7 @@ public class Task : MonoBehaviour {
 
     void SetDoneTrue() {
         //if (done == true) return;
+        audioSystem.PlayAtIndex(0);
         done = true;
         OnComplete?.Invoke();
     }
