@@ -397,7 +397,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  minWantTimer: 10
+  minWantTimer: 5
   maxWantTimer: 15
   patienceTimer: 10
 --- !u!1 &8820981086352055400

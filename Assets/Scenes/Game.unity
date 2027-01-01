@@ -3026,7 +3026,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &765325477
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4529,7 +4529,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1224390352
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5829,7 +5829,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1531174124
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6151,7 +6151,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "When your friend uses their desk, they'll dirty it but they don't have
-    the energy to clean it. \nMake wipe it for them."
+    the energy to clean it. \nMake sure to wipe it for them."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 01762413af27a374d82efabf7747910e, type: 2}
   m_sharedMaterial: {fileID: -2930058331063294268, guid: 01762413af27a374d82efabf7747910e, type: 2}
@@ -6355,7 +6355,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Your friend is very messy.
 
-    Make sure to throw the crumbled papers
+    Make sure to throw the crumpled papers
     in the trash for them!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 01762413af27a374d82efabf7747910e, type: 2}

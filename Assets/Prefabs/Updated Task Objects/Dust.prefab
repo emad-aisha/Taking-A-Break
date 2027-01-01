@@ -357,7 +357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
   startDone: 1
-  stressToSubtract: 5
+  stressToSubtract: 7
   weight: 0.04
   taskType: -1
   busyTimer: 3
@@ -470,7 +470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
   startDone: 1
-  stressToSubtract: 5
+  stressToSubtract: 7
   weight: 0.04
   taskType: -1
   busyTimer: 3
@@ -583,7 +583,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
   startDone: 1
-  stressToSubtract: 5
+  stressToSubtract: 7
   weight: 0.04
   taskType: -1
   busyTimer: 3
@@ -647,7 +647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableTask
   incompleteTaskVisualName: Outline Visual
-  waitTimer: 17
+  waitTimer: 11
 --- !u!1 &7172753061203841497
 GameObject:
   m_ObjectHideFlags: 0
@@ -787,7 +787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
   startDone: 1
-  stressToSubtract: 5
+  stressToSubtract: 7
   weight: 0.04
   taskType: -1
   busyTimer: 3
@@ -900,7 +900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Task
   startDone: 1
-  stressToSubtract: 5
+  stressToSubtract: 7
   weight: 0.04
   taskType: -1
   busyTimer: 3
