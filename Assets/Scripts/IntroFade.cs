@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,6 +17,7 @@ public class IntroFade : MonoBehaviour {
     void Start() {
         if (startCoroutineOnPlay) StartCoroutine(FadeOut());
         originalTimeScale = Time.timeScale;
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Main Menu") originalTimeScale = 1; // this works but... :sob:
     }
 
     public void SetImage(Image newImage) {

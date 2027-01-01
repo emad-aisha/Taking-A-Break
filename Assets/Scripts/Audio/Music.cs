@@ -24,9 +24,10 @@ public class Music : MonoBehaviour {
 
         // to play multiple layers
         PlayAudioSystem(MusicIndex.Drums);
+        Debug.Log(stressLevel);
 
         for (int i = audioSystems.Count - 1; i >= 0; i--) {
-            if (i <= (int)stressLevel) PlayAudioSystem(i);
+            if (i <= (int)stressLevel + 1) PlayAudioSystem(i);
             else PauseWithFadeAudioSystem(i);
         }
 
@@ -39,7 +40,7 @@ public class Music : MonoBehaviour {
         PlayAudioSystem(MusicIndex.Lose);
     }
 
-    void FadeAllLayers() {
+    public void FadeAllLayers() {
         for (int i = 0; i < audioSystems.Count; i++) {
             PauseWithFadeAudioSystem(i);
         }

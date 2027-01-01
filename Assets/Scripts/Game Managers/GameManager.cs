@@ -68,6 +68,10 @@ public class GameManager : MonoBehaviour {
 
     public bool GetMillisecondsToggle() => settings.GetMillisecondsToggle();
 
+    public void ResetTimeScale() {
+        Time.timeScale = 1;
+    }
+
     public void HidePauseMenu() {
         isPaused = false;
         pauseMenu.SetActive(isPaused);

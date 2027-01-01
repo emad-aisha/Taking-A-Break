@@ -4087,6 +4087,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 106313298363119464, guid: abc8ab4087343c746b092d77a0ddacda, type: 3}
+      propertyPath: sfxVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 106313298363119464, guid: abc8ab4087343c746b092d77a0ddacda, type: 3}
+      propertyPath: musicVolume
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2398637428127465494, guid: abc8ab4087343c746b092d77a0ddacda, type: 3}
       propertyPath: m_Name
       value: Settings

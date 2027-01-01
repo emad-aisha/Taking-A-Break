@@ -44,6 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 751fd666149f2b14abe1495f9063f6f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsData
-  musicVolume: 1
-  sfxVolume: 1
-  toggleMilliseconds: 0
+  musicVolume: 0.5
+  sfxVolume: 0.5
+  toggleMilliseconds: 1
